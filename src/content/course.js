@@ -171,7 +171,7 @@ export const location = {
 }
 
 export const pricing = {
-  price: 2900,
+  price: 3500,
   originalPrice: 4000,
   notes: [], // אופציונלי: מועדים / תנאי תשלום
 }
