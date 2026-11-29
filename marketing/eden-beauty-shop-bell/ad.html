@@ -40,7 +40,7 @@
     border-radius: 50%; background: radial-gradient(circle at 50% 40%, #ffe0e0, var(--blush) 70%);
     display: grid; place-items: center;
   }
-  .stage img { width: 86%; height: 86%; object-fit: contain; filter: drop-shadow(0 30px 40px rgb(154 63 82 / .28)); }
+  .stage img { width: calc(var(--stage) * .8); height: calc(var(--stage) * .8); object-fit: contain; filter: drop-shadow(0 30px 40px rgb(154 63 82 / .28)); }
   .placeholder {
     width: 72%; height: 72%; border-radius: 50%; border: 4px dashed var(--rose);
     display: grid; place-items: center; color: var(--rose); font-size: 40px; font-weight: 800; line-height: 1.3;
