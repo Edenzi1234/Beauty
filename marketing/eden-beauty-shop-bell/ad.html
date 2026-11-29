@@ -7,6 +7,8 @@
   Rendered by render.cjs. URL params:
     format=feed  (1080×1350)  |  format=story (1080×1920)
     img=<path to the product photo, relative to this file>  (optional)
+    logo=<path to the logo image, relative to this file>      (optional, replaces the shop name)
+    anim=1  builds a paused GSAP timeline and exposes window.seek(seconds) for video rendering
 -->
 <style>
   @font-face { font-family: 'Bellefair'; src: url('../../node_modules/@fontsource/bellefair/files/bellefair-hebrew-400-normal.woff2') format('woff2'); unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
@@ -29,10 +31,17 @@
     padding: var(--pad-top) 80px var(--pad-bottom);
     position: relative;
   }
-  body.feed  { --h: 1350px; --pad-top: 64px;  --pad-bottom: 90px;  --stage: 520px; }
-  body.story { --h: 1920px; --pad-top: 230px; --pad-bottom: 300px; --stage: 760px; }
+  body.feed  { --h: 1350px; --pad-top: 60px;  --pad-bottom: 80px;  --stage: 470px; }
+  body.story { --h: 1920px; --pad-top: 220px; --pad-bottom: 290px; --stage: 620px; }
 
   .shop { font-family: 'Bellefair', serif; font-size: 46px; letter-spacing: .01em; }
+  .shop img { display: block; height: var(--logo-h); width: auto; max-width: 520px; object-fit: contain; }
+  body.feed { --logo-h: 110px; }
+  body.story { --logo-h: 150px; }
+  .free-mask { flex: none; overflow: hidden; padding-bottom: .06em; }
+  body > * { flex: none; }
+  .free { display: inline-block; }
+  .free .emoji, .free .word { display: inline-block; }
 
   /* Product on a round pink stage */
   .stage {
@@ -61,8 +70,8 @@
     margin-top: auto; background: var(--cocoa); color: var(--porcelain);
     border-radius: 999px; padding: 26px 90px 32px; font-size: 54px; font-weight: 800;
   }
-  body.story .free { font-size: 260px; }
-  body.story .product { font-size: 76px; margin-top: 60px; }
+  body.story .free { font-size: 230px; }
+  body.story .product { font-size: 72px; margin-top: 44px; }
   body.story .terms { font-size: 54px; margin-top: 34px; }
   body.story .terms .amount { font-size: 86px; }
   body.story .cta { font-size: 62px; padding: 30px 110px 36px; }
@@ -76,11 +85,12 @@
   </div>
 
   <div class="product">ראבר בייס של <span class="brand" dir="ltr">BELL</span></div>
-  <div class="free">במתנה <span class="emoji">🎁</span></div>
+  <div class="free-mask"><div class="free"><span class="word">במתנה</span> <span class="emoji">🎁</span></div></div>
   <div class="terms">בכל הזמנה מעל<span class="amount">500 ₪</span><br />באתר עדן ביוטי שופ</div>
 
   <div class="cta">לקנייה באתר</div>
 
+  <script src="../../node_modules/gsap/dist/gsap.min.js"></script>
   <script>
     const p = new URLSearchParams(location.search)
     document.body.className = p.get('format') === 'story' ? 'story' : 'feed'
@@ -89,6 +99,36 @@
     slot.outerHTML = img
       ? `<img src="${img}" alt="ראבר בייס של BELL" />`
       : '<div class="placeholder">כאן תיכנס<br/>תמונת המוצר</div>'
+
+    const logo = p.get('logo')
+    if (logo) document.querySelector('.shop').innerHTML = `<img src="${logo}" alt="עדן ביוטי שופ" />`
+
+    // ---- Animation for the video version (deterministic: driven by window.seek) ----
+    if (p.get('anim') === '1') {
+      const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } })
+      const product = document.querySelector('.stage img, .stage .placeholder')
+      tl.from('.shop', { y: -40, opacity: 0, duration: 1 }, 0.1)
+        .from('.stage', { scale: 0.55, opacity: 0, duration: 1.3 }, 0.25)
+        .from(product, { yPercent: 35, rotation: -8, opacity: 0, duration: 1.4 }, 0.5)
+        .from('.product', { y: 50, opacity: 0, duration: 0.9 }, 1.4)
+        .from('.free .word', { yPercent: 110, duration: 1.1 }, 1.9)
+        .from('.free .emoji', { scale: 0, rotation: -40, duration: 0.9, ease: 'back.out(2.2)' }, 2.5)
+        .from('.terms', { y: 40, opacity: 0, duration: 0.9 }, 3.1)
+        .from('.terms .amount', { scale: 0.4, duration: 0.8, ease: 'back.out(2.5)' }, 3.35)
+        .from('.cta', { y: 60, opacity: 0, duration: 0.9 }, 4.1)
+        // two soft pulses on the call to action
+        .to('.cta', { scale: 1.06, duration: 0.35, ease: 'sine.inOut', yoyo: true, repeat: 3 }, 5.4)
+        .to('.free .emoji', { rotation: 12, duration: 0.3, ease: 'sine.inOut', yoyo: true, repeat: 3 }, 6.6)
+        .set({}, {}, 9) // total length 9s
+      // gentle float on the product for the whole clip
+      const float = gsap.to(product, { y: -18, duration: 1.6, ease: 'sine.inOut', yoyo: true, repeat: 5, paused: true })
+      window.duration = tl.duration()
+      window.seek = (t) => {
+        tl.seek(t, false)
+        float.seek(Math.max(0, t - 1.9), false)
+      }
+      window.seek(0)
+    }
   </script>
 </body>
 </html>
