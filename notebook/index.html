@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ממלאת את היומן</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Bellefair&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --porcelain: #fff1f1; --blush: #ffcccc; --petal: #f6a9b1; --nude: #ffe2dc;
+    --rose: #9a3f52; --cocoa: #3b2a2c; --cocoa-soft: #6e5557; --white: #fff;
+    --display: 'Bellefair', 'Times New Roman', serif;
+    --sans: 'Assistant', system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--porcelain); color: var(--cocoa); font-family: var(--sans); font-size: 17px; line-height: 1.7; }
+  button, input { font: inherit; color: inherit; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: min(100% - 2.5rem, 46rem); margin-inline: auto; }
+  .display { font-family: var(--display); font-weight: 400; line-height: 1.1; margin: 0; }
+
+  /* ---------- Top bar ---------- */
+  .bar { position: sticky; top: 0; z-index: 20; background: rgb(255 241 241 / .9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgb(59 42 44 / .08); }
+  .bar .wrap { display: flex; align-items: center; gap: .75rem; min-height: 60px; }
+  .bar .name { font-family: var(--display); font-size: 1.25rem; margin-inline-end: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .status { font-size: .8rem; color: var(--cocoa-soft); white-space: nowrap; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 42px; padding: 0 1.1rem; border-radius: 999px; border: 1px solid transparent; background: var(--cocoa); color: var(--porcelain); font-weight: 600; font-size: .95rem; cursor: pointer; text-decoration: none; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+  .btn:hover { background: var(--rose); }
+  .btn.ghost { background: transparent; color: var(--cocoa); border-color: rgb(59 42 44 / .25); }
+  .btn.ghost:hover { background: var(--blush); }
+  .btn.small { min-height: 34px; padding: 0 .8rem; font-size: .85rem; }
+  .btn.danger { background: transparent; color: var(--rose); border-color: rgb(154 63 82 / .35); }
+  .btn.danger:hover { background: #fbe3e6; }
+  .btn[disabled] { opacity: .45; pointer-events: none; }
+
+  /* Edit toolbar */
+  .toolbar { background: var(--cocoa); color: var(--porcelain); }
+  .toolbar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding-block: .6rem; }
+  .toolbar .hint { font-size: .85rem; opacity: .8; margin-inline-end: auto; }
+  .toolbar .btn.ghost { color: var(--porcelain); border-color: rgb(255 241 241 / .35); }
+  .toolbar .btn.ghost:hover { background: rgb(255 241 241 / .12); }
+
+  /* ---------- Cover ---------- */
+  .cover { min-height: calc(100svh - 60px); background: linear-gradient(180deg, var(--blush), var(--nude)); display: grid; place-items: center; text-align: center; padding: 3rem 0; position: relative; overflow: hidden; }
+  .cover .lash { width: min(80vw, 420px); color: var(--rose); margin: 0 auto 1.5rem; display: block; }
+  .cover .kicker { font-size: 1rem; color: var(--rose); font-weight: 600; margin-bottom: .75rem; }
+  .cover h1 { font-size: clamp(3rem, 13vw, 5.5rem); }
+  .cover .sub { font-size: 1.2rem; color: var(--cocoa-soft); margin: 1rem auto 0; max-width: 28ch; }
+  .cover .author { margin-top: 2rem; font-size: .95rem; letter-spacing: .02em; }
+  .cover .btn { margin-top: 2.25rem; }
+
+  /* ---------- Contents ---------- */
+  .toc { padding: 4rem 0 2rem; }
+  .label { display: flex; align-items: center; gap: .6rem; color: var(--rose); font-weight: 700; font-size: .95rem; margin-bottom: .5rem; }
+  .label::before { content: ''; width: 1.75rem; height: 1px; background: currentColor; }
+  .toc h2 { font-size: clamp(2.2rem, 8vw, 3rem); }
+  .toc ol { list-style: none; padding: 0; margin: 2rem 0 0; border-top: 1px solid rgb(59 42 44 / .12); }
+  .toc li a { display: flex; align-items: baseline; gap: 1rem; padding: 1.1rem .25rem; border-bottom: 1px solid rgb(59 42 44 / .12); text-decoration: none; }
+  .toc li a:hover .t { color: var(--rose); }
+  .toc .n { font-family: var(--display); font-size: 2rem; color: var(--petal); min-width: 2.2rem; line-height: 1; }
+  .toc .t { font-size: 1.15rem; font-weight: 600; }
+
+  /* ---------- Chapters ---------- */
+  .chapter { padding: 3.5rem 0; border-top: 1px solid rgb(59 42 44 / .1); }
+  .chapter:nth-of-type(even) { background: rgb(255 255 255 / .45); }
+  .ch-head { display: flex; align-items: flex-start; gap: 1rem; }
+  .ch-num { font-family: var(--display); font-size: 4.5rem; line-height: .8; color: var(--petal); flex: none; }
+  .ch-head .label { margin-bottom: .25rem; }
+  .ch-title { font-size: clamp(2rem, 7.5vw, 2.8rem); }
+  .ch-body { margin-top: 1.5rem; font-size: 1.08rem; white-space: pre-wrap; max-width: 62ch; }
+
+  .card { margin-top: 2rem; background: var(--white); border-radius: 1.5rem; padding: 1.5rem 1.4rem; box-shadow: 0 20px 40px -30px rgb(154 63 82 / .45); }
+  .card h3 { font-family: var(--display); font-weight: 400; font-size: 1.6rem; margin: 0 0 .75rem; }
+  .must-text { white-space: pre-wrap; color: var(--cocoa-soft); margin-bottom: 1rem; }
+  .musts { list-style: none; counter-reset: must; padding: 0; margin: 0; }
+  .musts li { counter-increment: must; display: flex; align-items: flex-start; gap: .8rem; padding: .7rem 0; border-top: 1px solid rgb(59 42 44 / .08); }
+  .musts li::before { content: counter(must); flex: none; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--blush); color: var(--rose); font-weight: 700; font-size: .9rem; display: grid; place-items: center; margin-top: .1rem; }
+  .musts .txt { flex: 1; font-weight: 600; }
+
+  .video { margin-top: 1rem; }
+  .video + .video { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgb(59 42 44 / .08); }
+  .video .vt { font-weight: 700; font-size: 1.05rem; margin-bottom: .6rem; }
+  .video video { width: 100%; border-radius: 1rem; background: var(--cocoa); display: block; }
+  .video .frame { aspect-ratio: 16/9; border-radius: 1rem; background: linear-gradient(135deg, var(--blush), var(--nude)); display: grid; place-items: center; color: var(--rose); text-align: center; padding: 1rem; }
+  .play { width: 64px; height: 64px; border-radius: 50%; background: var(--white); display: grid; place-items: center; margin: 0 auto .6rem; box-shadow: 0 10px 24px -12px rgb(154 63 82 / .6); }
+  .play::after { content: ''; border-style: solid; border-width: 11px 0 11px 18px; border-color: transparent transparent transparent var(--rose); margin-left: 5px; }
+  .video .frame .btn { margin-top: .4rem; }
+
+  .end { padding: 4rem 0 5rem; text-align: center; color: var(--cocoa-soft); }
+  .end .display { font-size: 2rem; color: var(--cocoa); }
+
+  /* ---------- Edit mode ---------- */
+  [contenteditable] { outline: none; border-radius: .5rem; transition: background-color .2s, box-shadow .2s; }
+  body.editing [contenteditable] { background: rgb(255 204 204 / .35); box-shadow: 0 0 0 1px rgb(154 63 82 / .25); padding-inline: .25rem; cursor: text; }
+  body.editing [contenteditable]:focus { background: var(--white); box-shadow: 0 0 0 2px var(--rose); }
+  [contenteditable]:empty::before { content: attr(data-ph); color: rgb(110 85 87 / .55); }
+  .edit-only { display: none !important; }
+  body.editing .edit-only { display: flex !important; }
+  body.editing .read-only { display: none !important; }
+  .ch-tools { flex-wrap: wrap; gap: .4rem; margin-bottom: 1.25rem; padding: .6rem; border-radius: 1rem; background: rgb(59 42 44 / .05); }
+  .ch-tools .grow { margin-inline-end: auto; font-size: .85rem; color: var(--cocoa-soft); align-self: center; padding-inline: .3rem; }
+  .row-tools { gap: .4rem; margin-top: .9rem; flex-wrap: wrap; }
+  .x { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgb(154 63 82 / .3); background: transparent; color: var(--rose); cursor: pointer; font-size: 1rem; line-height: 1; }
+  .field { display: grid; gap: .3rem; margin-top: .6rem; font-size: .85rem; color: var(--cocoa-soft); }
+  .field input { width: 100%; min-height: 44px; padding: .5rem .8rem; border-radius: .75rem; border: 1px solid rgb(59 42 44 / .2); background: var(--white); font-size: 1rem; color: var(--cocoa); direction: rtl; }
+  .field input[type=url] { direction: ltr; text-align: left; }
+  .note { font-size: .85rem; color: var(--cocoa-soft); margin-top: .5rem; }
+  .add-chapter { justify-content: center; padding: 2rem 0 0; }
+
+  /* Dialog */
+  .dialog-back { position: fixed; inset: 0; z-index: 50; background: rgb(59 42 44 / .45); display: grid; place-items: center; padding: 1.25rem; }
+  .dialog { width: min(100%, 30rem); background: var(--porcelain); border-radius: 1.5rem; padding: 1.5rem; box-shadow: 0 30px 60px -20px rgb(0 0 0 / .4); }
+  .dialog h3 { font-family: var(--display); font-weight: 400; font-size: 1.7rem; margin: 0 0 .5rem; }
+  .dialog p { margin: 0 0 1rem; }
+  .dialog textarea { width: 100%; min-height: 9rem; border-radius: .75rem; border: 1px solid rgb(59 42 44 / .2); padding: .75rem; font: 13px/1.5 ui-monospace, monospace; direction: ltr; }
+  .dialog .actions { display: flex; gap: .5rem; flex-wrap: wrap; justify-content: flex-start; margin-top: 1rem; }
+  .toast { position: fixed; bottom: 1.25rem; inset-inline: 0; margin-inline: auto; width: max-content; max-width: calc(100% - 2rem); z-index: 60; background: var(--cocoa); color: var(--porcelain); padding: .7rem 1.2rem; border-radius: 999px; font-size: .95rem; box-shadow: 0 14px 30px -12px rgb(0 0 0 / .45); }
+
+  @media (min-width: 720px) {
+    .card { padding: 2rem; }
+    .ch-num { font-size: 6rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<input type="file" id="importFile" accept="application/json,.json" hidden />
+<input type="file" id="videoFile" accept="video/*" hidden />
+
+<script>
+(() => {
+  'use strict'
+
+  // ---------- Template (shown until the owner saves her own content) ----------
+  const uid = () => Math.random().toString(36).slice(2, 10)
+  const PH_TEXT = 'כאן אכתוב את ההדרכה שלי'
+  const chapterTemplate = (title) => ({
+    id: uid(),
+    title,
+    body: PH_TEXT + '.',
+    mustText: 'כאן אכתוב מה חשוב לזכור בפרק הזה.',
+    checklist: [
+      { id: uid(), text: 'סעיף חובה ראשון' },
+      { id: uid(), text: 'סעיף חובה שני' },
+      { id: uid(), text: 'סעיף חובה שלישי' },
+    ],
+    videos: [{ id: uid(), title: 'כאן יופיע הסרטון של הפרק', url: '', assetId: '' }],
+  })
+  const TEMPLATE = () => ({
+    version: 1,
+    cover: {
+      kicker: 'מחברת שיווק',
+      title: 'ממלאת את היומן',
+      subtitle: 'שיווק לעסק להרמת ריסים וגבות — צעד אחר צעד',
+      author: 'עדן ביוטי ריס',
+    },
+    chapters: [
+      chapterTemplate('גיוס מודליסטיות'),
+      chapterTemplate('תוכן לאינסטגרם'),
+      chapterTemplate('פרסום ממומן'),
+      chapterTemplate('קביעת תורים'),
+    ],
+  })
+
+  // ---------- Validation (imported or stored data is untrusted) ----------
+  const str = (v, max = 20000) => (typeof v === 'string' ? v.slice(0, max) : '')
+  const arr = (v) => (Array.isArray(v) ? v : [])
+  function normalize(raw) {
+    if (!raw || typeof raw !== 'object' || !Array.isArray(raw.chapters)) return null
+    const c = raw.cover || {}
+    return {
+      version: 1,
+      cover: { kicker: str(c.kicker, 200), title: str(c.title, 200), subtitle: str(c.subtitle, 400), author: str(c.author, 200) },
+      chapters: arr(raw.chapters).slice(0, 60).map((ch) => ({
+        id: str(ch && ch.id, 40) || uid(),
+        title: str(ch && ch.title, 300),
+        body: str(ch && ch.body),
+        mustText: str(ch && ch.mustText),
+        checklist: arr(ch && ch.checklist).slice(0, 100).map((it) => ({ id: str(it && it.id, 40) || uid(), text: str(it && it.text, 1000) })),
+        videos: arr(ch && ch.videos).slice(0, 20).map((v) => ({
+          id: str(v && v.id, 40) || uid(), title: str(v && v.title, 300), url: str(v && v.url, 2000), assetId: str(v && v.assetId, 200),
+        })),
+      })),
+    }
+  }
+  const safeHttps = (u) => /^https:\/\/[^\s]+$/i.test(u || '') ? u : ''
+  const safeAssetId = (id) => /^[A-Za-z0-9_\-.:]+$/.test(id || '') ? id : ''
+
+  // ---------- State ----------
+  const LS_KEY = 'mimlaat-notebook-v1'
+  const lsGet = (k) => { try { return localStorage.getItem(k) } catch { return null } }
+  const lsSet = (k, v) => { try { localStorage.setItem(k, v); return true } catch { return false } }
+
+  let state = normalize(JSON.parse(lsGet(LS_KEY) || 'null')) || TEMPLATE()
+  let editing = false
+  let ready = false            // true once the cloud copy has been read (or ruled out)
+  let canEditFlag = true       // hidden for viewers who cannot change the notebook
+  let docRef = null, assets = null, downloads = null
+  let saveTimer = null, saving = false, dirty = false
+  let status = ''
+
+  // ---------- Helpers ----------
+  const h = (tag, attrs = {}, ...kids) => {
+    const el = document.createElement(tag)
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v == null || v === false) continue
+      if (k === 'class') el.className = v
+      else if (k.startsWith('on')) el.addEventListener(k.slice(2), v)
+      else el.setAttribute(k, v === true ? '' : v)
+    }
+    for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)))
+    return el
+  }
+  const plainOnly = (() => { const d = document.createElement('div'); d.contentEditable = 'plaintext-only'; return d.contentEditable === 'plaintext-only' })()
+
+  /** A text field: plain text in reading view, an in-place editable field in edit mode. */
+  function field(tag, cls, obj, key, placeholder, { multiline = false } = {}) {
+    const el = h(tag, { class: cls })
+    el.textContent = obj[key] || ''
+    if (editing) {
+      el.contentEditable = plainOnly ? 'plaintext-only' : 'true'
+      el.dataset.ph = placeholder
+      el.spellcheck = true
+      el.addEventListener('input', () => { obj[key] = el.innerText.replace(/ /g, ' ').replace(/\n$/, ''); changed() })
+      el.addEventListener('paste', (e) => { e.preventDefault(); document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text/plain')) })
+      if (!multiline) el.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); el.blur() } })
+    }
+    return el
+  }
+
+  function toast(msg) {
+    document.querySelectorAll('.toast').forEach((t) => t.remove())
+    const t = h('div', { class: 'toast', role: 'status' }, msg)
+    document.body.append(t)
+    setTimeout(() => t.remove(), 3200)
+  }
+
+  /** In-page dialog (the frame blocks alert/confirm). Resolves true/false. */
+  function ask(title, text, okLabel, { danger = false } = {}) {
+    return new Promise((resolve) => {
+      const close = (v) => { back.remove(); resolve(v) }
+      const back = h('div', { class: 'dialog-back', onclick: (e) => { if (e.target === back) close(false) } },
+        h('div', { class: 'dialog', role: 'dialog', 'aria-modal': 'true' },
+          h('h3', {}, title), h('p', {}, text),
+          h('div', { class: 'actions' },
+            h('button', { class: 'btn' + (danger ? ' danger' : ''), onclick: () => close(true) }, okLabel),
+            h('button', { class: 'btn ghost', onclick: () => close(false) }, 'ביטול'))))
+      document.body.append(back)
+      back.querySelector('.btn').focus()
+    })
+  }
+
+  // ---------- Saving ----------
+  function setStatus(s) { status = s; const el = document.querySelector('.status'); if (el) el.textContent = s }
+  function changed() { dirty = true; setStatus('יש שינויים…'); clearTimeout(saveTimer); saveTimer = setTimeout(save, 900) }
+
+  async function save() {
+    if (saving) { saveTimer = setTimeout(save, 400); return }
+    if (!dirty) return
+    saving = true; dirty = false
+    const snapshot = JSON.parse(JSON.stringify(state))
+    const local = lsSet(LS_KEY, JSON.stringify(snapshot))
+    if (docRef) {
+      setStatus('שומרת…')
+      try { await docRef.set(snapshot); setStatus('נשמר ✓') }
+      catch (e) {
+        if (e && e.code === 'invalid_argument') { canEditFlag = false; editing = false; render(); toast('אין לך הרשאה לשנות את המחברת הזו') }
+        else if (e && e.code === 'quota_exceeded') setStatus('אין מקום לשמירה')
+        else { setStatus(local ? 'נשמר בדפדפן הזה בלבד' : 'השמירה נכשלה'); dirty = true; saveTimer = setTimeout(save, 4000) }
+      }
+    } else {
+      setStatus(local ? 'נשמר בדפדפן הזה' : 'לא ניתן לשמור — כדאי לייצא גיבוי')
+    }
+    saving = false
+  }
+
+  // ---------- Structure edits ----------
+  const structural = () => { changed(); render() }
+  function moveChapter(i, d) { const j = i + d; if (j < 0 || j >= state.chapters.length) return; const [c] = state.chapters.splice(i, 1); state.chapters.splice(j, 0, c); structural() }
+  async function removeChapter(i) {
+    const t = state.chapters[i].title || 'הפרק'
+    if (await ask('מחיקת פרק', `למחוק את „${t}“ עם כל התוכן שלו?`, 'מחיקה', { danger: true })) { state.chapters.splice(i, 1); structural() }
+  }
+  function addChapter() {
+    const c = chapterTemplate('פרק חדש'); state.chapters.push(c); structural()
+    requestAnimationFrame(() => { const el = document.getElementById('ch-' + c.id); if (el) { el.scrollIntoView(); el.querySelector('.ch-title')?.focus() } })
+  }
+
+  // ---------- Video upload ----------
+  let uploadTarget = null
+  document.getElementById('videoFile').addEventListener('change', async (e) => {
+    const file = e.target.files[0]; e.target.value = ''
+    if (!file || !uploadTarget || !assets) return
+    if (file.size > 20 * 1024 * 1024) { toast('הסרטון גדול מ־20MB. אפשר לכווץ אותו או להוסיף קישור במקום'); return }
+    const v = uploadTarget; uploadTarget = null
+    toast('מעלה את הסרטון…')
+    try {
+      const res = await assets.upload(file)
+      v.assetId = res.id; structural(); toast('הסרטון הועלה ✓')
+    } catch { toast('ההעלאה נכשלה. אפשר לנסות שוב או להוסיף קישור') }
+  })
+
+  // ---------- Backup ----------
+  async function exportBackup() {
+    const json = JSON.stringify(state, null, 2)
+    const name = 'mimlaat-et-hayoman-backup.json'
+    if (downloads) {
+      try { await downloads.save({ filename: name, data: new Blob([json], { type: 'application/json' }) }); toast('קובץ הגיבוי נשמר'); return } catch { /* fall through to copy */ }
+    }
+    const ta = h('textarea', { readonly: true }); ta.value = json
+    const back = h('div', { class: 'dialog-back', onclick: (e) => { if (e.target === back) back.remove() } },
+      h('div', { class: 'dialog', role: 'dialog', 'aria-modal': 'true' },
+        h('h3', {}, 'גיבוי המחברת'),
+        h('p', {}, 'העתיקי את הטקסט הזה ושמרי אותו בפתקים או בקובץ. אפשר לייבא אותו בחזרה בכל רגע.'),
+        ta,
+        h('div', { class: 'actions' },
+          h('button', { class: 'btn', onclick: async () => { try { await navigator.clipboard.writeText(json); toast('הועתק ✓') } catch { ta.select(); toast('סמני את הטקסט והעתיקי') } } }, 'העתקה'),
+          h('button', { class: 'btn ghost', onclick: () => back.remove() }, 'סגירה'))))
+    document.body.append(back)
+  }
+  document.getElementById('importFile').addEventListener('change', async (e) => {
+    const file = e.target.files[0]; e.target.value = ''
+    if (!file) return
+    let data = null
+    try { data = normalize(JSON.parse(await file.text())) } catch { data = null }
+    if (!data) { toast('הקובץ הזה לא נראה כמו גיבוי של המחברת'); return }
+    if (await ask('ייבוא גיבוי', 'התוכן הנוכחי של המחברת יוחלף בתוכן מהקובץ.', 'ייבוא')) { state = data; structural(); toast('הגיבוי יובא ✓') }
+  })
+
+  // ---------- Render ----------
+  function lashSVG() {
+    const ns = 'http://www.w3.org/2000/svg'
+    const svg = document.createElementNS(ns, 'svg')
+    svg.setAttribute('viewBox', '0 0 600 170'); svg.setAttribute('class', 'lash'); svg.setAttribute('aria-hidden', 'true')
+    svg.setAttribute('fill', 'none'); svg.setAttribute('stroke', 'currentColor'); svg.setAttribute('stroke-linecap', 'round')
+    const p = (d, w) => { const e = document.createElementNS(ns, 'path'); e.setAttribute('d', d); e.setAttribute('stroke-width', w); svg.append(e) }
+    p('M20 150 C 140 10, 460 10, 580 150', 2)
+    for (let i = 0; i < 15; i++) {
+      const t = (i + 1) / 16, x = 20 + t * 560, y = 150 - Math.sin(Math.PI * t) * 110, a = (t - .5) * 1.4, len = 26 + Math.sin(Math.PI * t) * 34
+      const x2 = x + Math.sin(a) * len, y2 = y - Math.cos(a) * len, cx = x + Math.sin(a) * len * .2 + (t < .5 ? -6 : 6), cy = y - Math.cos(a) * len * .75
+      p(`M${x.toFixed(1)} ${y.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`, 1.4)
+    }
+    return svg
+  }
+
+  function videoBlock(ch, v, vi) {
+    const box = h('div', { class: 'video' })
+    const url = safeHttps(v.url), asset = safeAssetId(v.assetId)
+    box.append(field('div', 'vt', v, 'title', 'כותרת הסרטון'))
+    if (asset) {
+      box.append(h('video', { controls: true, playsinline: true, preload: 'metadata', src: '/_blob/' + asset }))
+    } else if (url) {
+      box.append(h('div', { class: 'frame' }, h('div', {}, h('div', { class: 'play', 'aria-hidden': 'true' }),
+        h('a', { class: 'btn', href: url, target: '_blank', rel: 'noopener noreferrer' }, 'לצפייה בסרטון'))))
+    } else {
+      box.append(h('div', { class: 'frame' }, h('div', {}, h('div', { class: 'play', 'aria-hidden': 'true' }), 'הסרטון יתווסף בקרוב')))
+    }
+    if (editing) {
+      const input = h('input', { type: 'url', inputmode: 'url', placeholder: 'https://…', value: v.url || '' })
+      input.addEventListener('input', () => { v.url = input.value.trim(); changed() })
+      input.addEventListener('change', () => { if (v.url && !safeHttps(v.url)) toast('הקישור צריך להתחיל ב־https://'); render() })
+      box.append(h('label', { class: 'field' }, 'קישור לסרטון (יוטיוב, אינסטגרם, דרייב…)', input))
+      box.append(h('div', { class: 'row-tools edit-only' },
+        assets ? h('button', { class: 'btn small ghost', onclick: () => { uploadTarget = v; document.getElementById('videoFile').click() } }, v.assetId ? 'החלפת קובץ הסרטון' : 'העלאת קובץ סרטון') : null,
+        v.assetId ? h('button', { class: 'btn small ghost', onclick: () => { v.assetId = ''; structural() } }, 'הסרת הקובץ') : null,
+        h('button', { class: 'btn small danger', onclick: () => { ch.videos.splice(vi, 1); structural() } }, 'מחיקת הסרטון')))
+      box.append(h('p', { class: 'note' }, assets
+        ? 'קובץ סרטון שתעלי (עד 20MB) יתנגן בתוך המחברת. קישור יוצג ככפתור „לצפייה בסרטון“.'
+        : 'קישור יוצג ככפתור „לצפייה בסרטון“.'))
+    }
+    return box
+  }
+
+  function chapterView(ch, i) {
+    const sec = h('section', { class: 'chapter', id: 'ch-' + ch.id })
+    const w = h('div', { class: 'wrap' })
+    if (editing) {
+      w.append(h('div', { class: 'ch-tools edit-only' },
+        h('span', { class: 'grow' }, `פרק ${i + 1} מתוך ${state.chapters.length}`),
+        h('button', { class: 'btn small ghost', disabled: i === 0, onclick: () => moveChapter(i, -1), 'aria-label': 'להזיז את הפרק למעלה' }, '↑ למעלה'),
+        h('button', { class: 'btn small ghost', disabled: i === state.chapters.length - 1, onclick: () => moveChapter(i, 1), 'aria-label': 'להזיז את הפרק למטה' }, '↓ למטה'),
+        h('button', { class: 'btn small danger', onclick: () => removeChapter(i) }, 'מחיקת הפרק')))
+    }
+    w.append(h('div', { class: 'ch-head' },
+      h('div', { class: 'ch-num', 'aria-hidden': 'true' }, String(i + 1)),
+      h('div', {}, h('div', { class: 'label' }, `פרק ${i + 1}`), field('h2', 'display ch-title', ch, 'title', 'כותרת הפרק'))))
+    w.append(field('div', 'ch-body', ch, 'body', 'כאן אכתוב את ההדרכה שלי', { multiline: true }))
+
+    // Must-do points: a free text area, then a numbered list of required points
+    const list = h('ol', { class: 'musts' })
+    ch.checklist.forEach((it, k) => {
+      const li = h('li', {}, field('span', 'txt', it, 'text', 'סעיף חובה'))
+      if (editing) li.append(h('button', { class: 'x', 'aria-label': 'מחיקת הסעיף', onclick: () => { ch.checklist.splice(k, 1); structural() } }, '×'))
+      list.append(li)
+    })
+    w.append(h('div', { class: 'card' }, h('h3', {}, 'סעיפי חובה'),
+      field('div', 'must-text', ch, 'mustText', 'כאן אכתוב מה חשוב לזכור בפרק הזה', { multiline: true }),
+      list,
+      editing ? h('div', { class: 'row-tools edit-only' }, h('button', { class: 'btn small ghost', onclick: () => { ch.checklist.push({ id: uid(), text: '' }); structural() } }, '+ הוספת סעיף חובה')) : null))
+
+    // Videos
+    if (ch.videos.length || editing) {
+      w.append(h('div', { class: 'card' }, h('h3', {}, ch.videos.length > 1 ? 'סרטונים' : 'סרטון'),
+        ch.videos.map((v, vi) => videoBlock(ch, v, vi)),
+        editing ? h('div', { class: 'row-tools edit-only' }, h('button', { class: 'btn small ghost', onclick: () => { ch.videos.push({ id: uid(), title: '', url: '', assetId: '' }); structural() } }, '+ הוספת סרטון')) : null))
+    }
+    sec.append(w)
+    return sec
+  }
+
+  function render() {
+    const y = window.scrollY
+    document.body.classList.toggle('editing', editing)
+    const app = document.getElementById('app')
+    app.replaceChildren()
+
+    // Top bar
+    app.append(h('header', { class: 'bar' }, h('div', { class: 'wrap' },
+      h('span', { class: 'name' }, state.cover.title || 'המחברת'),
+      editing ? h('span', { class: 'status', 'aria-live': 'polite' }, status) : null,
+      canEditFlag
+        ? h('button', { class: 'btn ' + (editing ? '' : 'ghost'), disabled: !ready, onclick: async () => { if (editing) { await save() } editing = !editing; render() } },
+            editing ? 'תצוגת קריאה' : (ready ? 'עריכת המחברת' : 'טוען…'))
+        : null)))
+
+    if (editing) {
+      app.append(h('div', { class: 'toolbar' }, h('div', { class: 'wrap' },
+        h('span', { class: 'hint' }, 'לחצי על כל טקסט מסומן כדי לשנות אותו. השינויים נשמרים לבד.'),
+        h('button', { class: 'btn small ghost', onclick: addChapter }, '+ פרק חדש'),
+        h('button', { class: 'btn small ghost', onclick: exportBackup }, 'ייצוא גיבוי'),
+        h('button', { class: 'btn small ghost', onclick: () => document.getElementById('importFile').click() }, 'ייבוא גיבוי'))))
+    }
+
+    const main = h('main')
+    // Cover
+    main.append(h('section', { class: 'cover', id: 'cover' }, h('div', { class: 'wrap' },
+      lashSVG(),
+      field('div', 'kicker', state.cover, 'kicker', 'כותרת קטנה'),
+      field('h1', 'display', state.cover, 'title', 'שם המחברת'),
+      field('p', 'sub', state.cover, 'subtitle', 'משפט קצר על המחברת', { multiline: true }),
+      field('div', 'author', state.cover, 'author', 'השם שלך'),
+      h('a', { class: 'btn read-only', href: '#contents' }, 'לפתיחת המחברת'))))
+
+    // Contents
+    main.append(h('section', { class: 'toc', id: 'contents' }, h('div', { class: 'wrap' },
+      h('div', { class: 'label' }, 'תוכן העניינים'),
+      h('h2', { class: 'display' }, 'מה במחברת'),
+      h('ol', {}, state.chapters.map((ch, i) => h('li', {}, h('a', { href: '#ch-' + ch.id },
+        h('span', { class: 'n' }, String(i + 1)), h('span', { class: 't' }, ch.title || 'פרק ללא כותרת'))))))))
+
+    state.chapters.forEach((ch, i) => main.append(chapterView(ch, i)))
+
+    if (editing) main.append(h('div', { class: 'wrap add-chapter edit-only' }, h('button', { class: 'btn', onclick: addChapter }, '+ הוספת פרק חדש')))
+    main.append(h('section', { class: 'end' }, h('div', { class: 'wrap' }, h('p', { class: 'display' }, 'בהצלחה!'), h('p', {}, state.cover.author))))
+    app.append(main)
+    window.scrollTo(0, y)
+  }
+
+  // Keep the contents list in step with title edits without re-rendering (keeps the caret)
+  document.addEventListener('input', () => {
+    if (!editing) return
+    document.querySelectorAll('.toc .t').forEach((el, i) => { const c = state.chapters[i]; if (c) el.textContent = c.title || 'פרק ללא כותרת' })
+    const nm = document.querySelector('.bar .name'); if (nm) nm.textContent = state.cover.title || 'המחברת'
+  })
+  window.addEventListener('beforeunload', () => { if (dirty) { clearTimeout(saveTimer); lsSet(LS_KEY, JSON.stringify(state)) } })
+
+  render()
+
+  // ---------- Platform capabilities (load after first paint) ----------
+  async function connect() {
+    const use = window.claude && typeof window.claude.use === 'function' ? (n) => window.claude.use(n) : null
+    if (!use) { ready = true; setStatus('נשמר בדפדפן הזה'); render(); return }
+    const [db, user, a, d] = await Promise.all([use('db'), use('user'), use('assets'), use('downloads')].map((p) => Promise.resolve(p).catch(() => null)))
+    assets = a; downloads = d
+    if (user) {
+      const [canEdit, canWrite] = await Promise.all([user.canEdit(), user.can('data.write')])
+      canEditFlag = canEdit || canWrite === true || (canWrite === null && !!db)
+    }
+    if (db) {
+      docRef = db.doc('notebook/main')
+      const timeout = new Promise((r) => setTimeout(() => r('timeout'), 10000))
+      try {
+        const snap = await Promise.race([docRef.get(), timeout])
+        if (snap === 'timeout') toast('לא הצלחתי לטעון את הגרסה השמורה. מוצגת הגרסה מהדפדפן')
+        else if (snap.exists) { const data = normalize(snap.data()); if (data) { state = data; lsSet(LS_KEY, JSON.stringify(state)) } }
+      } catch { toast('לא הצלחתי לטעון את הגרסה השמורה. מוצגת הגרסה מהדפדפן') }
+    }
+    ready = true
+    setStatus(docRef ? 'מחובר — השינויים נשמרים' : 'נשמר בדפדפן הזה')
+    render()
+  }
+  connect()
+})()
+</script>
+</body>
+</html>
