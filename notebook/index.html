@@ -557,12 +557,19 @@
     }
     if (db) {
       docRef = db.doc('notebook/main')
-      const timeout = new Promise((r) => setTimeout(() => r('timeout'), 10000))
-      try {
-        const snap = await Promise.race([docRef.get(), timeout])
-        if (snap === 'timeout') toast('לא הצלחתי לטעון את הגרסה השמורה. מוצגת הגרסה מהדפדפן')
-        else if (snap.exists) { const data = normalize(snap.data()); if (data) { state = data; lsSet(LS_KEY, JSON.stringify(state)) } }
-      } catch { toast('לא הצלחתי לטעון את הגרסה השמורה. מוצגת הגרסה מהדפדפן') }
+      // Live: content saved elsewhere (another device, or added by Claude) shows up without a refresh.
+      await new Promise((resolve) => {
+        let first = true
+        const timer = setTimeout(() => { if (first) { first = false; toast('לא הצלחתי לטעון את הגרסה השמורה. מוצגת הגרסה מהדפדפן'); resolve() } }, 10000)
+        docRef.onSnapshot((snap) => {
+          if (snap.metadata && snap.metadata.hasPendingWrites) return      // our own save echoing back
+          const data = snap.exists ? normalize(snap.data()) : null
+          if (data && !editing && !dirty && !saving && JSON.stringify(data) !== JSON.stringify(state)) {
+            state = data; lsSet(LS_KEY, JSON.stringify(state)); if (!first) render()
+          }
+          if (first && !(snap.metadata && snap.metadata.fromCache)) { first = false; clearTimeout(timer); resolve() }
+        }, () => { if (first) { first = false; clearTimeout(timer); resolve() } })
+      })
     }
     ready = true
     setStatus(docRef ? 'מחובר — השינויים נשמרים' : 'נשמר בדפדפן הזה')
