@@ -73,6 +73,23 @@
   .ch-title { font-size: clamp(2rem, 7.5vw, 2.8rem); }
   .ch-body { margin-top: 1.5rem; font-size: 1.08rem; white-space: pre-wrap; max-width: 62ch; }
 
+  /* Formatted guide text (reading view) */
+  .rich { white-space: normal; }
+  .rich > * + * { margin-top: 1rem; }
+  .rich p { margin: 0; }
+  .rich h3 { font-family: var(--display); font-weight: 400; font-size: 1.65rem; line-height: 1.2; margin: 2.2rem 0 0; color: var(--cocoa); }
+  .rich strong { font-weight: 700; color: var(--cocoa); }
+  .rich blockquote { margin: 1rem 0 0; padding: 1.1rem 1.25rem; border-radius: 1rem; background: var(--white); border-inline-start: 4px solid var(--petal); white-space: pre-wrap; font-size: 1.05rem; }
+  .rich .copy { display: block; margin-top: .75rem; }
+  .rich ul { margin: 1rem 0 0; padding-inline-start: 1.25rem; }
+  .rich li + li { margin-top: .4rem; }
+  .rich .table-wrap { overflow-x: auto; margin-top: 1rem; border-radius: 1rem; background: var(--white); }
+  .rich table { width: 100%; border-collapse: collapse; font-size: .98rem; }
+  .rich th, .rich td { text-align: start; vertical-align: top; padding: .75rem .9rem; border-bottom: 1px solid rgb(59 42 44 / .08); }
+  .rich th { background: var(--blush); font-weight: 700; }
+  .rich tr:last-child td { border-bottom: 0; }
+  .fmt-hint { font-size: .82rem; color: var(--cocoa-soft); margin-top: .5rem; }
+
   .card { margin-top: 2rem; background: var(--white); border-radius: 1.5rem; padding: 1.5rem 1.4rem; box-shadow: 0 20px 40px -30px rgb(154 63 82 / .45); }
   .card h3 { font-family: var(--display); font-weight: 400; font-size: 1.6rem; margin: 0 0 .75rem; }
   .must-text { white-space: pre-wrap; color: var(--cocoa-soft); margin-bottom: 1rem; }
@@ -233,6 +250,58 @@
     return el
   }
 
+  /** Inline **bold** → <strong>, everything else as text. */
+  function inline(text) {
+    const frag = document.createDocumentFragment()
+    text.split(/(\*\*[^*]+\*\*)/g).forEach((part) => {
+      if (/^\*\*[^*]+\*\*$/.test(part)) frag.append(h('strong', {}, part.slice(2, -2)))
+      else if (part) frag.append(part)
+    })
+    return frag
+  }
+
+  /** Simple formatting for the guide text: ### heading, **bold**, > template, - list, | table |. */
+  function rich(text) {
+    const root = h('div', { class: 'ch-body rich' })
+    const lines = (text || '').replace(/\r/g, '').split('\n')
+    let i = 0
+    while (i < lines.length) {
+      const line = lines[i]
+      if (!line.trim()) { i++; continue }
+      if (/^#{2,4}\s+/.test(line)) { root.append(h('h3', {}, inline(line.replace(/^#+\s+/, '')))); i++; continue }
+      if (/^>/.test(line)) {
+        const q = []
+        while (i < lines.length && /^>/.test(lines[i])) q.push(lines[i++].replace(/^>\s?/, '').replace(/\s+$/, ''))
+        const quote = q.join('\n')
+        const bq = h('blockquote', {}, inline(quote))
+        bq.append(h('button', { class: 'btn small ghost copy', onclick: async () => {
+          try { await navigator.clipboard.writeText(quote.replace(/\*\*/g, '')); toast('הועתק ✓') } catch { toast('לא הצלחתי להעתיק. אפשר לסמן ולהעתיק ידנית') }
+        } }, 'העתקת התבנית'))
+        root.append(bq); continue
+      }
+      if (/^\|/.test(line)) {
+        const rows = []
+        while (i < lines.length && /^\|/.test(lines[i])) rows.push(lines[i++])
+        const cells = (r) => r.replace(/^\||\|$/g, '').split('|').map((c) => c.trim())
+        const body = rows.filter((r) => !/^\|[\s:|-]+\|?$/.test(r))
+        const [head, ...rest] = body
+        const table = h('table', {},
+          h('thead', {}, h('tr', {}, cells(head).map((c) => h('th', {}, inline(c))))),
+          h('tbody', {}, rest.map((r) => h('tr', {}, cells(r).map((c) => h('td', {}, inline(c)))))))
+        root.append(h('div', { class: 'table-wrap' }, table)); continue
+      }
+      if (/^[-•]\s+/.test(line)) {
+        const ul = h('ul')
+        while (i < lines.length && /^[-•]\s+/.test(lines[i])) ul.append(h('li', {}, inline(lines[i++].replace(/^[-•]\s+/, ''))))
+        root.append(ul); continue
+      }
+      const para = []
+      while (i < lines.length && lines[i].trim() && !/^(#{2,4}\s|>|\||[-•]\s)/.test(lines[i])) para.push(lines[i++])
+      root.append(h('p', {}, inline(para.join('\n'))))
+    }
+    return root
+  }
+
   function toast(msg) {
     document.querySelectorAll('.toast').forEach((t) => t.remove())
     const t = h('div', { class: 'toast', role: 'status' }, msg)
@@ -389,7 +458,12 @@
     w.append(h('div', { class: 'ch-head' },
       h('div', { class: 'ch-num', 'aria-hidden': 'true' }, String(i + 1)),
       h('div', {}, h('div', { class: 'label' }, `פרק ${i + 1}`), field('h2', 'display ch-title', ch, 'title', 'כותרת הפרק'))))
-    w.append(field('div', 'ch-body', ch, 'body', 'כאן אכתוב את ההדרכה שלי', { multiline: true }))
+    if (editing) {
+      w.append(field('div', 'ch-body', ch, 'body', 'כאן אכתוב את ההדרכה שלי', { multiline: true }))
+      w.append(h('p', { class: 'fmt-hint' }, 'עיצוב: ### בתחילת שורה = כותרת משנה · **מילה** = הדגשה · > בתחילת שורה = תבנית להעתקה · - בתחילת שורה = רשימה'))
+    } else {
+      w.append(rich(ch.body))
+    }
 
     // Must-do points: a free text area, then a numbered list of required points
     const list = h('ol', { class: 'musts' })
