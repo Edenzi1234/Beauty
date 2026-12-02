@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>חוברת קורס הרמת ריסים וגבות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender and professional – a beauty-school workbook the student keeps open beside the treatment bed.
+   IDEA: a lash-lift kit's step card: every chapter is a card with numbered topics, a checklist, a task and a video slot.
+   PICTURE: Eden on the blush cover; inside, a pink step rail and Eden's own product photos and charts.
+   COLOUR and TYPE: blush #ffd6dc fields, rose #b5476a accent, deep plum ink #3d1f2b; Frank Ruhl Libre titles, Assistant body.
+   LAYOUT: one readable column (max 760px) on screen; A4 pages in print, each chapter on a new page. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff8f9,#1c1216);--paper:light-dark(#ffffff,#26181e);--blush:light-dark(#ffd6dc,#4a2533);
+  --blush2:light-dark(#fff0f2,#2f1c23);--rose:light-dark(#b5476a,#f08aa8);--ink:light-dark(#3d1f2b,#f6e6ea);
+  --soft:light-dark(#7d5966,#c9a8b2);--line:light-dark(#f2c9d1,#4d2f3a);--note:light-dark(#fff4cf,#3a3215);--noteink:light-dark(#6b5310,#f1dc95)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Assistant,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Frank Ruhl Libre",Georgia,serif;line-height:1.15;text-wrap:balance;margin:0}
+button,input{font:inherit;color:inherit}
+.bar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px max(4vw,14px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{font-family:"Frank Ruhl Libre",serif;font-weight:700;letter-spacing:.12em;direction:ltr;margin-inline-end:auto;font-size:15px;color:var(--rose)}
+.btn{display:inline-grid;place-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--rose);background:var(--paper);color:var(--rose);font-weight:700;cursor:pointer;white-space:nowrap;text-decoration:none}
+.btn.solid{background:var(--rose);color:#fff}
+.btn:focus-visible,[contenteditable]:focus-visible,input:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.status{font-size:13px;color:var(--soft)}.status:empty{display:none}
+@media(max-width:600px){.bar{gap:6px;padding-block:8px}.btn{padding:0 12px;font-size:15px}.editing .brand{display:none}.status{order:9;flex-basis:100%;text-align:center}}
+main{width:min(760px,100%);margin-inline:auto;padding:0 max(4vw,14px) 80px}
+/* cover */
+.cover{position:relative;margin:18px 0 0;border-radius:28px;overflow:hidden;background:linear-gradient(160deg,#ffe3e7 0%,#ffccd5 55%,#f7b6c4 100%);display:grid;grid-template-columns:1.1fr .9fr;align-items:end;min-height:420px}
+.cover::before{content:"";position:absolute;inset:14px;border:1.5px solid rgba(181,71,106,.45);border-radius:20px;pointer-events:none}
+.cover .t{padding:34px 26px;align-self:center;color:#5a2238}
+.cover .k{font-family:"Frank Ruhl Libre",serif;letter-spacing:.2em;direction:ltr;text-align:right;font-size:13px;color:#b5476a}
+.cover h1{font-size:clamp(32px,6vw,48px);margin:10px 0 8px;color:#7a2945}
+.cover .sub{font-size:19px;margin:0}
+.cover img{width:100%;height:auto;display:block;align-self:end}
+@media(max-width:600px){.cover{grid-template-columns:1fr;min-height:0}.cover img{max-width:300px;margin:-6px auto 0}.cover .t{padding:28px 24px 6px;text-align:center}.cover .k{text-align:center}}
+.card{margin-top:22px;padding:clamp(20px,4vw,32px);border-radius:24px;background:var(--paper);border:1px solid var(--line);box-shadow:0 10px 30px rgba(120,40,70,.06)}
+.welcome blockquote{margin:0 0 14px;font-family:"Frank Ruhl Libre",serif;font-size:clamp(22px,4vw,28px);line-height:1.35;color:var(--rose)}
+.welcome p{margin:8px 0 0}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px;padding:0;list-style:none}
+.how li{padding:12px;border-radius:16px;background:var(--blush2);font-size:15px;line-height:1.45}.how b{display:block;color:var(--rose)}
+@media(max-width:600px){.how{grid-template-columns:1fr}}
+/* contents */
+.toc h2{font-size:28px;margin-bottom:12px}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc>ol>li{border-top:1px solid var(--line);padding:12px 0;break-inside:avoid}
+.toc .ch{display:flex;gap:12px;align-items:center}
+.toc .num{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blush);color:var(--rose);font-weight:700}
+.toc a{color:var(--ink);text-decoration:none}.toc a:hover{color:var(--rose)}
+.toc .ch a{font-weight:700;font-size:19px}
+.toc ul{margin:6px 0 0;padding-inline-start:46px;font-size:15.5px;color:var(--soft);display:grid;gap:2px;list-style:none}
+.toc ul a{color:var(--soft)}
+.mv{margin-inline-start:auto;display:none;gap:4px}.editing .mv{display:flex}
+.mini{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--paper);cursor:pointer;color:var(--rose);flex:none}
+/* chapter */
+.chap{margin-top:28px}
+.chead{padding:26px clamp(20px,4vw,32px);border-radius:24px 24px 0 0;background:var(--blush);color:var(--ink)}
+.chead .n{font-family:"Frank Ruhl Libre",serif;font-size:15px;color:var(--rose);font-weight:700}
+.chead h2{font-size:clamp(30px,5vw,40px);margin-top:4px}
+.chead p{margin:8px 0 0;color:var(--soft)}
+.sec{position:relative;padding:clamp(20px,4vw,30px);padding-inline-start:calc(clamp(20px,4vw,30px) + 22px);background:var(--paper);border:1px solid var(--line);border-top:0}
+.chap>.sec:last-child{border-radius:0 0 24px 24px}
+.sec::before{content:"";position:absolute;inset-block:0;inset-inline-start:clamp(20px,4vw,30px);width:3px;background:var(--blush)}
+.sec .dot{position:absolute;inset-inline-start:calc(clamp(20px,4vw,30px) - 9px);top:30px;width:21px;height:21px;border-radius:50%;background:var(--rose);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+.sec h3{font-size:24px;color:var(--rose)}
+.src{font-size:12.5px;color:var(--soft);margin-top:2px}
+.lbl{margin:18px 0 6px;font-size:13px;font-weight:700;color:var(--soft)}
+.body p{margin:0 0 10px}.body ul,.body ol{margin:0 0 10px;padding-inline-start:22px}.body li{margin-bottom:6px}
+.body h4{margin:14px 0 4px;font-size:17px;color:var(--rose)}
+.callout{margin-top:12px;padding:14px 16px;border-radius:16px;background:var(--blush);font-weight:700}
+.figs{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+.figs figure{margin:0;flex:1 1 180px;max-width:100%}
+.figs figure.wide{flex-basis:100%}
+.figs img{width:100%;height:auto;border-radius:16px;display:block;background:var(--blush2)}
+.figs figcaption{font-size:14px;color:var(--soft);margin-top:4px;text-align:center}
+.rows{display:grid;gap:10px;margin-top:6px}
+.rows .row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;padding:12px;border-radius:16px;background:var(--blush2);break-inside:avoid}
+.rows img{width:96px;height:auto;border-radius:10px}
+.rows b{display:block;color:var(--rose);font-size:18px}
+.check{list-style:none;margin:0;padding:14px;border-radius:16px;background:var(--blush2);display:grid;gap:8px}
+.check li{display:flex;gap:10px;align-items:flex-start}
+.check input{flex:none;width:22px;height:22px;margin-top:3px;accent-color:var(--rose)}
+.check span{flex:1}
+.task{padding:14px 16px;border-radius:16px;border:1.5px dashed var(--rose)}
+[data-ph]:empty::before{content:attr(data-ph);color:var(--soft)}
+.lines{height:150px;border-radius:12px;background:repeating-linear-gradient(to bottom,transparent 0 33px,var(--line) 33px 34px)}
+.video{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:16px;background:var(--blush2);text-decoration:none;color:var(--ink)}
+.video .play{flex:none;width:44px;height:44px;border-radius:50%;background:var(--rose);display:grid;place-items:center}
+.video small{display:block;color:var(--soft);direction:ltr;text-align:right;overflow-wrap:anywhere}
+.vedit{display:none;gap:8px;flex-wrap:wrap;margin-top:8px}.editing .vedit{display:flex}
+.vedit input{flex:1 1 240px;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);direction:ltr;font-size:16px}
+.note{display:none;margin-top:12px;padding:10px 14px;border-radius:14px;background:var(--note);color:var(--noteink);font-size:15px}
+.editing .note{display:block}
+.note b{display:block;font-size:13px}
+.note button{margin-top:6px}
+.tools{display:none;gap:6px;flex-wrap:wrap;margin-top:14px}.editing .tools{display:flex}
+.tools .btn{min-height:38px;padding:0 12px;font-size:14px}
+.editing [contenteditable=true]{border-radius:8px;box-shadow:inset 0 0 0 1.5px var(--line);padding-inline:6px;cursor:text}
+.editing [contenteditable=true]:hover{box-shadow:inset 0 0 0 1.5px var(--rose)}
+.reading .onlyedit{display:none!important}
+.closing{display:grid;grid-template-columns:.8fr 1.2fr;gap:20px;align-items:center}
+.closing img{width:100%;border-radius:20px;display:block}
+@media(max-width:600px){.closing{grid-template-columns:1fr}.rows .row{grid-template-columns:72px minmax(0,1fr)}.rows img{width:72px}}
+.toast{position:fixed;inset-inline:0;bottom:16px;margin:auto;width:fit-content;max-width:92vw;padding:10px 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+.notes-panel{display:none}.editing .notes-panel{display:block}
+.notes-panel li{margin-bottom:6px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
+/* ---------- print: A4 booklet ---------- */
+@page{size:A4;margin:14mm 14mm 16mm}
+@media print{
+  :root{color-scheme:light;--bg:#fff;--paper:#fff;--blush:#ffd6dc;--blush2:#fff0f2;--rose:#b5476a;--ink:#3d1f2b;--soft:#7d5966;--line:#f2c9d1}
+  body{font-size:12.5pt;line-height:1.6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .bar,.toast,.notes-panel,.note,.tools,.vedit,.onlyedit,.mv{display:none!important}
+  main{width:auto;padding:0}
+  .cover{margin:0;height:265mm;border-radius:0;break-after:page;grid-template-columns:1fr;align-content:space-between}
+  .cover .t{text-align:center;padding-top:30mm}.cover .k{text-align:center}.cover h1{font-size:34pt}.cover img{width:120mm;margin:0 auto}
+  .card,.sec,.chead{box-shadow:none}
+  .welcome{margin-top:0}
+  .toc{break-before:page;border:0;padding:0}
+  .chap{break-before:page;margin-top:0}
+  .chead{border-radius:14px}
+  .sec{border:0;padding-inline-end:0;break-inside:auto}
+  .sec h3,.lbl,.callout,.figs figure,.check li,.rows .row,.task{break-inside:avoid}
+  .sec h3{break-after:avoid}
+  .figs{justify-content:center}
+  .figs figure{flex:0 1 auto;max-width:80mm}.figs figure.wide{max-width:150mm}
+  .figs img{width:auto;max-width:100%;max-height:62mm;margin-inline:auto;object-fit:contain}
+  .figs figure.wide img{max-height:95mm}
+  .video{border:1px solid var(--line)}
+  .closing{break-before:page;border:0}
+  a{color:inherit}
+}
+</style>
+</head>
+<body class="reading">
+<header class="bar">
+  <span class="brand">BEAUTYRISS</span>
+  <span class="status" id="status"></span>
+  <a class="btn" href="#contents">תוכן</a>
+  <button class="btn" id="printBtn" type="button">הדפסה</button>
+  <button class="btn" id="modeBtn" type="button" aria-pressed="false">עריכת החוברת</button>
+</header>
+<main id="app">
+  <p style="padding:40px 0;text-align:center;color:var(--soft)">טוענת את החוברת…</p>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const IMG = {{IMAGES}};
+
+/* ---------- the booklet: Eden's own text; review notes show only while editing, never in print ---------- */
+const S = (id, title, src, body, more = {}) => ({ id, title, src, body, figs: [], rows: [], callout: '', checklist: [], task: '', lines: false, video: '', notes: [], ...more });
+const DEFAULT = {
+  version: 2,
+  welcome: {
+    quote: "\"ההצלחה היא לא רק מזל - היא שילוב של ידע, התמדה ואמונה בעצמך\"",
+    text: "<p>החוברת מלווה אותך בשיעור ואחריו: כל פרק בנוי לפי הסדר שבו עובדים עם הלקוחה – קודם ההסבר, אחר כך מה בודקים לפני שממשיכים, ובסוף סרטון שאפשר לחזור אליו.</p>",
+    note: "טקסט הפתיחה הזה נכתב לצורך המבנה – כדאי לנסח אותו במילים שלך."
+  },
+  chapters: [
+    { id: "prep", title: "הכנה לטיפול", intro: "מה זו הרמת ריסים, איך הריסים מתחדשים, מתי לא מבצעים טיפול, היגיינה והציוד הנכון.", sections: [
+      S("intro", "מהי הרמת ריסים", "עמ׳ 2", "<p>טיפול הרמת ריסים הינו טיפול המבוסס על הריסים הטבעיים שלנו.</p><p>הרמת הריסים מתבצעת ללא שימוש בתוספות של ריסים מלאכותיים, מטרתו העיקרית של הטיפול הוא ליצור הרמה ועיקול של הריסים.</p><p>ברוב המקרים מתבצעת גם צביעה של הריסים לצורך יצירת מראה מודגש יותר, הצביעה נשמרת כשבועיים עד שלושה ולאחר מכן הריס חוזר לצבעו הטבעי.</p><p>הרמת ריסים מחזיקה כחודש וחצי עד חודשיים, ונשמרת בהתאם לתחלופת הריסים של הלקוחה.</p><p>ניתן להיכנס לבריכה, להתקלח רק לאחר 24 שעות.</p><h4>יתרונות הרמת ריסים</h4><ul><li><b>מראה טבעי:</b> התהליך מדגיש את היופי הטבעי של הריסים מבלי להוסיף ריסים מלאכותיים.</li><li><b>חיסכון בזמן:</b> אין צורך להשקיע זמן רב באיפור בבוקר, מאחר והריסים נראים תמיד מורמים ומופרדים.</li><li><b>תחזוקה נמוכה:</b> התוצאות יכולות להחזיק עד חודשיים, תלוי בקצב צמיחת הריסים של הלקוחה.</li><li><b>מתאים לכל סוגי הריסים:</b> ניתן להתאים את התהליך לכל אורך וסוג של ריסים, כך שכל אחת יכולה ליהנות ממראה ריסים מורם ומודגש.</li></ul>"),
+      S("cycle", "מהו מחזור הריסים?", "עמ׳ 3", "<p>הריסים הם שערות קטנות שצומחות בקצה העפעפיים ומשמשות להגנה על העין מפני אבק, לכלוך וחלקיקים זרים. כמו שערות אחרות בגוף, הריסים עוברים מחזורי צמיחה, נשירה והתחדשות.</p><h4>שלב צמיחה</h4><p>זהו שלב הצמיחה הפעיל של הריסים. בשלב זה, הריסים מתארכים ומתחזקים. שלב זה נמשך בין 30 ל-45 ימים.</p><h4>שלב נשירה</h4><p>זהו שלב המעבר שבו הצמיחה של הריסים נעצרת. זקיקי השערה מתכווצים והם מתנתקים מאספקת הדם. שלב זה נמשך בין 7 ל-14 ימים.</p><h4>שלב התחדשות</h4><p>זהו שלב המנוחה של הריסים. בשלב זה, זקיק שורש הריס נשאר במקומו עד שמתחיל שלב האנגן החדש. שלב זה נמשך בין 2 ל-3 חודשים.</p><p>מידי יום נושרים בין 2-5 ריסים לפי תחלופת הריסים המשתנה מאדם לאדם.</p>",
+        { figs: [{ img: "cycle", cap: "מחזור צמיחת השערה", wide: true }], notes: ["בחוברת המקורית \"נמשך בין 2 ל-3 חודשים\" והמספר \"2-5\" מודפסים זה על זה. כתבתי \"מידי יום נושרים בין 2-5 ריסים\" – צריך לאשר את המספר.", "\"שלב האנגן\" – כדאי להסביר לתלמידה שזה שלב הצמיחה (Anagen)?"] }),
+      S("allergy", "אלרגיות ומצבים בהם לא ניתן לבצע הרמה", "עמ׳ 17", "<h4>הסיבות העיקריות לאלרגיה</h4><p>הצבע נכנס לעין, חומר באיכות ירודה, אין ניסיון מקצועי וידע, אי ציות להוראות השימוש בחומרים ותהליך כוזב.</p><h4>תסמיני האלרגיה</h4><p>אדמומיות ונפיחות העפעפיים, התפרצות כלי דם, יובש הרירית, גירודים בעורים דמע וטשטוש.</p><h4>איך נטפל</h4><p>טרם קבלת הלקוחה נבדוק שעיניה לא רגישות באופן כללי ואם ידוע לה רגישות לאחד מהרכיבים ונקפיד על טופס הצהרת בריאות.</p><p>במידה ומתפתחת אלרגיה או רגישות יש לפנות מידית לרופא ולעקוב אחר הוראותיו.</p>",
+        { notes: ["\"תהליך כוזב\" – אולי התכוונת ל\"תהליך שגוי\"?", "\"גירודים בעורים דמע וטשטוש\" – נראה כמו שגיאת הקלדה. אולי \"גירודים, צריבה, דמעות וטשטוש\"?"] }),
+      S("hygiene", "היגיינה ואחסון הכלים", "עמ׳ 17", "<p>העין היא אזור רגיש וחשוב ביותר לעבוד בתנאים סטריליים לוודא שהידיים נקיות, שהכלים ואזור העבודה שלך מחוטא כראוי.</p><p>העבודה תתבצע אך ורק עם כפפות חד פעמיות.</p>",
+        { notes: ["הכותרת היא \"אחסון הכלים\", אבל אין הנחיה איך מאחסנים אותם (איפה, במה מחטאים, כל כמה זמן). רוצה להוסיף?"] }),
+      S("kits", "ערכות להרמת ריסים וגבות", "עמ׳ 7", "<p>כיום קיים בשוק מספר רב של ערכות להרמת ריסים וגבות, מומלץ להשתמש במוצרים האיכותיים והמומלצים ביותר: Novel, Thuya, Elleebana, novel-sigma.</p><h4>באיזה ערכות אסור להשתמש</h4><p>ערכות מאלי אקספרס לא מומלצות לשימוש, החומרים חזקים ועלולים לשרוף את הריסים של הלקוחה ואף עלולים לגרום לאלרגיה קשה.</p>",
+        { figs: [{ img: "kits", cap: "ערכות מומלצות", wide: true }, { img: "badkit", cap: "דוגמה לערכה שאסור להשתמש בה" }] }),
+      S("glue", "סוגי דבקים להרמת ריסים", "עמ׳ 8", "<h4>דבק קודי</h4><p>הוא אחד מהמוצרים הפופולריים ביותר בתחום הרמת הריסים. מדובר בדבק מקצועי ואיכותי המספק תוצאות מעולות ומבטיח עמידות לאורך זמן.</p><ul><li><b>יתרונות השימוש</b> – הדבק הינו בעל עמידות גבוהה, מובטח לנו שהריסים ישארו במקומם למשך כל הטיפול.</li><li>תהליך הייבוש הינו מהיר ומחייב לעבוד במהירות.</li><li>מתאים לשימוש גם על עור רגיש, מה שמקטין את הסיכון לתגובות אלרגיות.</li><li>אין צורך להעמיס בכמות הדבק, מספיק כמות קטנה כדי להבטיח הדבקה חזקה.</li></ul><h4>דבק בלאם / דבק ללא דבק</h4><p>מגיע במרקם ג׳ל ונוח יותר לעבודה, אך אינו מספיק חזק בהשוואה לקודי.</p><p>לכן לא מומלץ לעבוד איתו לבד! הריסים עלולים להתנתק מהשתל במהלך הטיפול.</p><p>ניתן לשלב בין דבק קודי לבלאם על מנת לחזק את הדבק הבלאם. הדבק הבלאם אינו מתייבש כלל ולכן העבודה תתבצע באופן איטי יותר.</p>",
+        { figs: [{ img: "glue", cap: "דבק קודי ובלאם" }] }),
+      S("before", "לפני שהלקוחה מתיישבת", "סיכום מהפרק", "<p>עוברים על הרשימה לפני כל טיפול.</p>",
+        { checklist: ["הלקוחה מילאה טופס הצהרת בריאות", "בדקתי שעיניה לא רגישות ושאין לה רגישות ידועה לאחד מהרכיבים", "הלקוחה הסירה עדשות מגע", "הידיים נקיות, הכלים ואזור העבודה מחוטאים", "אני עובדת עם כפפות חד פעמיות", "אני עובדת עם ערכה איכותית ומומלצת – לא ערכה מאלי אקספרס"],
+          task: "לתרגול: עברי עם בת הזוג לתרגול על הצהרת הבריאות ועל בדיקת הרגישות, כאילו היא לקוחה אמיתית.",
+          notes: ["הצ׳קליסט והמשימה נבנו מתוך הטקסט שלך (כולל \"עדשות מגע\" מהשאלות הנפוצות). אלה הצעות – צריך את האישור שלך."] })
+    ] },
+    { id: "lash", title: "הרמת ריסים", intro: "ערכת NOVEL, בחירת סיליקון, שלבי הטיפול והזמנים, השיטה המקסימלית, חידוש הרמה ופתרון בעיות.", sections: [
+      S("novel", "ערכה להרמת ריסים של חברת NOVEL", "עמ׳ 4", "<p>ערכת Novel מיועדת לביצוע הרמת ריסים מקצועית, בטוחה ואיכותית, המעניקה מראה פתוח, מורם ומרשים ללא צורך במסקרה.</p><p>החומרים בערכה פועלים בעדינות על הריסים, תוך שמירה על בריאות השערה והזנה עמוקה לאורך כל תהליך הטיפול.</p><p>הפורמולה מכילה רכיבים מטפחים המסייעים בחיזוק הריסים, שמירה על גמישותם ומניעת יובש או שבירה.</p><p><b>ניתן לשימוש במוצר עד 3 חודשים מיום פתיחתם! הערכה מספיקה ל-70 טיפולים!</b></p><h4>מה כוללת הערכה?</h4><p>הערכה להרמת ריסים כוללת 4 שלבים חשובים:</p><ul><li>שלב 1 – עיצוב השיערה מחדש</li><li>שלב 2 – קיבוע ההרמה</li><li>שלב 3 – סרום קרטין</li><li>שלב 4 – בוטוקס לריסים</li></ul>",
+        { figs: [{ img: "novelkit", cap: "ערכת NOVEL – 4 שלבים" }], notes: ["מספור השלבים לא אחיד בחוברת: בעמ׳ 4 \"שלב 4 – בוטוקס, שלב 3 – סרום\", ובעמ׳ 6 \"שלב 3 – צבע + בוטוקס\", \"חומר 4 – בוטוקס\", \"חומר 3 – סרום\". סידרתי כאן 1-2-3-4 לפי המספרים על הטובות, ובפרק – לפי סדר העבודה: חומר 1, חומר 2, צבע, בוטוקס, סרום. צריך לאשר."] }),
+      S("sizes", "מידות סיליקונים להרמת ריסים", "עמ׳ 10", "<p>את גודל הסיליקון נבחר קודם כל לפי אורך הריסים הטבעיים של הלקוחה.</p><ul><li><b>S</b> – הקטן ביותר, מתאים לריסים קצרים מאוד</li><li><b>M</b> – מתאים לריסים בינוניים</li><li><b>L</b> – מתאים לריסים ארוכים</li><li><b>Lx</b> – מתאים לריסים ארוכים מאוד</li></ul>",
+        { figs: [{ img: "sizes", cap: "מידות הסיליקונים" }], callout: "חשוב לזכור! כי אורך הריסים של הלקוחה חייב לעבור את קו האמצע של השתל אחרת לא תתבצע הרמה של הריסים.", notes: ["בטקסט כתוב Lx ובתמונה LL – איזה שם נכון?"] }),
+      S("types", "סוגי סיליקונים", "עמ׳ 11", "<p>אנו בוחרים במצבים הבאים:</p>",
+        { rows: [{ img: "type1", name: "מעוגל – חד", text: "ריסים הצומחות כלפי מטה, שהעין שקועה פנימה, שהעפעפיים נפולות. מתאים לריסים מאוד דקים." }, { img: "type2", name: "מעוגל – רחב", text: "ריסים הצומחות כלפי מטה, מיועד לריסים עבים יותר וארוכים יותר." }, { img: "type3", name: "זיפט – שטוח", text: "ריסים הצומחות כלפי מעלה, נותן מראה מורם בצורת L." }, { img: "type4", name: "בובתי קלאסי", text: "שהצמיחה של הריסים לא ברורה ואנחנו לא מצליחות לזהות את כיוון הצמיחה, נותן מראה בובתי, מתאים לכל סוגי הריסים." }],
+          notes: ["\"זיפט – שטוח\" – כך כתוב בחוברת. האם הכוונה \"ליפט – שטוח\"?"] }),
+      S("choose", "איך לבחור את הסיליקון המתאים ללקוחה שלך", "עמ׳ 12", "<p>נתרכז בשני קריטריונים מרכזיים:</p><ul><li>גימור הריס</li><li>אורך הריס</li></ul>",
+        { figs: [{ img: "eyes", cap: "דוגמאות לריסים", wide: true }], notes: ["בעמוד המקורי יש 4 תמונות עיניים עם חצים, אבל בלי כיתוב. מה כתוב ליד כל תמונה (איזה סיליקון מתאים)?"] }),
+      S("m1", "חומר שלב 1", "עמ׳ 5", "<p>החומר הראשון נועד להחליק ולפרק את קשרי הדיסולפיד של השיערה ומאפשר לעצב אותה מחדש.</p><p>את החומר הראשון אנחנו מניחים מהשורש עד אמצע השתל.</p><h4>זמני השהייה</h4><ul><li>לריסים דקים – 9 דקות</li><li>לריסים בינוניים – 10 דקות</li><li>לריסים עבים – 12 דקות</li></ul>",
+        { figs: [{ img: "m1pad", cap: "מהשורש עד אמצע השתל" }, { img: "m1", cap: "חומר שלב 1" }] }),
+      S("m2", "חומר מספר 2", "עמ׳ 5", "<p>השלב השני נועד לקבע את הצורה החדשה.</p><p>החומר מפסיק את התהליך הראשוני של פירוק הדיסולפיד בשיער וסוגר אותו.</p><p>את החומר אנחנו שמים על כל הריסים, אותם זמנים כמו השלב הראשון.</p>",
+        { figs: [{ img: "m2", cap: "חומר מספר 2" }] }),
+      S("dye", "צבע לריסים", "עמ׳ 6", "<p>את הצבע והחמצן 3% מערבבים ביחד ביחס של 1:1, אותה כמות. מורחים על כל הריסים ומחכים עד 3 דקות.</p><p><b>צבע שחור כחול</b> – צבע יותר חזק משחור, נותן אפקט שחור בוהק. מתאים ללקוחות שרוצות אפקט דרמטי יותר.</p>",
+        { figs: [{ img: "dye", cap: "צבע וחמצן 3%" }, { img: "blueblack", cap: "שחור כחול" }] }),
+      S("botox", "בוטוקס לריסים – NOVEL", "עמ׳ 6, 9", "<p>בוסט לריסים – תוספת להרמת ריסים, שומר ומחזק את ההרמה. את הבוטוקס אנחנו שמים על כל הריסים 3-5 דקות.</p><p>בוטוקס לריסים הוא טיפול הזנה ושיקום עמוק לריסים. החומר חודר אל מבנה השערה, משקם נזקים, מעניק לחות אינטנסיבית ומסייע בחיזוק ועיבוי הריסים.</p><p>הבוטוקס ממלא את השערה בחומרים פעילים כגון קרטין, ויטמינים וחומצות אמינו – ובכך משפר את גמישות הריסים, מונע שבירה ומעניק מראה מלא, בריא ומבריק.</p><p>בנוסף, הבוטוקס יוצר שכבת הגנה על הריסים לאחר הטיפול. גם לאחר שהלקוחה הולכת הביתה, החומר ממשיך לפעול, ובמהלך כ-24 השעות שלאחר הטיפול הוא מסייע להגנה על הריסים.</p><p>הבוטוקס מסייע בנטרול שאריות של חומרים משלב 1 ו-2, במידה ולא הוסרו באופן מושלם, ובכך מפחית סיכון לנזק או יובש ומבטיח תוצאה בטוחה יותר.</p>",
+        { figs: [{ img: "botox", cap: "בוטוקס לריסים" }], notes: ["זמן הבוטוקס: כאן 3-5 דקות, בפרק החידוש ובטיפול בתלונה \"כ-5 דקות\" / \"5 דקות\". לאשר."] }),
+      S("serum", "סרום קרטין", "עמ׳ 6", "<p>שמים על כל הריסים אחרי ביצוע ההרמה.</p><p>הג׳ל מכיל קרטין, מחזק את השיערה ושומר על התוצאה, ונועד בנוסף לנתק את הריסים מהסיליקון.</p>",
+        { figs: [{ img: "serum", cap: "סרום קרטין" }] }),
+      S("maxi", "השיטה המקסימלית", "עמ׳ 14", "<p>בשיטה המקסימלית מניחים את השתל ישירות על הריסים, ולא מעליהם כמו בשיטה הקלאסית.</p><ol><li>בשלב הראשון מניחים את הסיליקון כמו השיטה הרגילה – מניחה את הסיליקון הרגיל מעל הריסים ומבצעת את שלב 1 כרגיל.</li><li>לאחר סיום הזמן של השלב 1 מנקים את החומר ומוציאים את הסיליקון מהריסים בעדינות.</li><li>מקדמים את אותו הסיליקון קדימה – כך שהוא יושב ישירות על הריסים עצמם ולא מעליהם כמו קודם.</li></ol><p>המיקום החדש של הסיליקון נותן לריסים אפקט דרמטי יותר ומעוגל יותר עם מראה מקסימלי.</p>",
+        { figs: [{ img: "maxi", cap: "תוצאה בשיטה המקסימלית", wide: true }] }),
+      S("renew", "שיטת חידוש הרמת ריסים כל 3 שבועות", "עמ׳ 15", "<p>חידוש הרמת ריסים הוא טיפול קצר שמטרתו לרענן את הקירצול הקיים ולשמור על מראה מורם ומסודר לאורך זמן בלי להתחיל את כל התהליך מהתחלה.</p><h4>איך הטיפול עובד?</h4><p>הטכניקה מתבססת על עבודה ממוקדת ומהירה:</p><ol><li>מורחים את חומר 1 כמעט עד הסוף של הריסים ומשאירים עד 5 דקות.</li><li>חומר מספר 2 – מורחים על כל הריסים ומשאירים גם כן עד 5 דקות.</li><li>שלב הבא – צביעת הריסים למשך כ-2 דקות.</li><li>בסיום, מורחים בוטוקס למשך כ-5 דקות להזנה ושמירה על הריסים, ולסוף שלב 3 – הסרום.</li></ol><h4>למי זה מתאים?</h4><ul><li>לקוחה שעשתה הרמה ורוצה לשמור על המראה</li><li>לקוחה שאוהבת ריסים מורמים תמיד</li><li>לקוחה שחוזרת קבוע לטיפולים</li></ul><h4>למי זה לא מתאים?</h4><ul><li>ריסים פגומים מאוד</li><li>נשירה חריגה</li><li>פחות מ-3 שבועות מהטיפול הקודם</li></ul>",
+        { notes: ["בשאלות הנפוצות כתוב \"צריך לחכות לפחות חודש\" בין הרמות, וכאן – חידוש כל 3 שבועות. כדאי להבהיר לתלמידה מתי כל אחד נכון."] }),
+      S("burnt", "ריסים מסולסלים / שרופים", "עמ׳ 16", "<p>ישנם מקרים שבהם הריסים של הלקוחה יסתלסלו או ישרפו מכמה טעויות נפוצות:</p><ul><li>השארת החומר על הריסים יתר על המידה, עלול לגרום לריסים שרופים, לכן נשים את החומר נגבל מקסימום עד 15 דקות.</li><li>הנחת החומר הראשון על כל הריסים – קצוות הריסים ישרפו ויגרמו לסלסול.</li><li>החומר היה במקום חם והתקלקל (להשאיר את החומר סגור בטמפרטורת החדר).</li><li>חידשת הרמת ריסים בתווך קצר מידי.</li></ul><h4>מה עושים במקרה שהלקוחה מתלוננת?</h4><ol><li>מניחים פאצ׳ים תחת העיניים להגנה על העור ולבידוד הריסים התחתונים.</li><li>מורחים את חומר מספר 1 על כל אורך הריסים למשך עד 5 דקות.</li><li>בוחרים סיליקון מתאים לפי אורך הריסים וגימור, וממקמים אותו על העפעף.</li><li>מדביקים את הריסים על הסיליקון תוך סירוק וסידור מדויק.</li><li>מורחים את חומר מספר 2 על כל הריסים למשך עד 5 דקות נוספות.</li><li>לאחר מכן מבצעים צביעת ריסים – זמן המתנה כ-3 דקות.</li><li>מורחים בוטוקס לריסים למשך 5 דקות.</li><li>לסיום מורחים סרום להזנה ולשמירה על בריאות הריסים.</li></ol>",
+        { figs: [{ img: "eye16", cap: "" }], notes: ["\"נגבל מקסימום עד 15 דקות\" – אולי \"מוגבל\"? ו\"בתווך קצר מידי\" – \"בטווח קצר מדי\"?"] })
+    ] },
+    { id: "brow", title: "הרמת גבות", intro: "שלבי העבודה להרמת גבות עם NOVEL.", sections: [
+      S("brow-steps", "הרמת גבות – NOVEL", "עמ׳ 13", "<p>שלבי עבודה להרמת גבות novel.</p><p>ניקוי יסודי של אזור הטיפול במים מיסלריים.</p><h4>שלב 1</h4><p>חומר 1 – אותו מורחים על כל הגבות בצורה אחידה ומדויקת.</p><p><b>זמני המתנת החומר:</b></p><ul><li>גבות דקות – 11 דקות</li><li>גבות עבות – 13 דקות</li></ul><p>מכסים בניילון נצמד וכל 5 דקות מסרקים את הגבות במברשת ומסדרים אותן בצורה הרצויה.</p><p>יש להסיר את החומר בעזרת כרית צמר גפן יבשה.</p><h4>שלב 2</h4><p>חומר 2 – הקפידו להשאיר אותו לאותו פרק זמן כמו חומר 1.</p><p>מכסים בניילון נצמד ומשאירים.</p><p>במחצית הזמן פותחים את הניילון, מסרקים את הגבות כלפי מעלה ומחזירים את הניילון חזרה, ולאחר מכן יש להסיר את החומר באמצעות צמר גפן.</p><p>מומלץ לא להרטיב את אזור הטיפול 24 שעות ולהימנע מחשיפה לשמש.</p>",
+        { figs: [{ img: "browkit", cap: "ערכת NOVEL להרמת גבות" }], notes: ["בפרק הגבות אין שלב צביעה ושלב בוטוקס/סרום – האם הם חלק מהטיפול שלך?"] })
+    ] },
+    { id: "practice", title: "תרגול ובדיקת התוצאה", intro: "צילום לפני ואחרי ובדיקה שהתוצאה מקצועית.", sections: [
+      S("photo", "צילום לפני ואחרי", "עמ׳ 20", "<p>כדי להציג את תוצאות הטיפול בצורה מקצועית ואמינה, חשוב להקפיד על צילום ברור בתאורה אחידה וללא פילטרים.</p><p>מומלץ לצלם מזווית ישרה, כאשר המצלמה בגובה העיניים של הלקוחה, כדי למנוע עיוותים ולהציג את התוצאה בצורה מדויקת.</p><p>חשוב לצלם גם לפני וגם אחרי הטיפול – כך ניתן להמחיש את השינוי בצורה ברורה ולהדגיש את איכות העבודה.</p><p>בנוסף, יש להקפיד שהריסים יהיו נקיים, מופרדים וללא שאריות חומרים לפני הצילום, על מנת לקבל תוצאה אסתטית ומקצועית.</p>",
+        { figs: [{ img: "photo-good", cap: "צילום נכון ורחוק" }, { img: "photo-bad", cap: "צילום קרוב מידי ועקום (עבודה של תלמידה)" }],
+          checklist: ["תאורה אחידה, בלי פילטרים", "זווית ישרה – המצלמה בגובה העיניים של הלקוחה", "צילמתי לפני וגם אחרי", "הריסים נקיים, מופרדים וללא שאריות חומרים"],
+          notes: ["הצ׳קליסט נבנה מהטקסט שלך – לאשר."] }),
+      S("check", "בדיקת התוצאה בסוף הטיפול", "חדש – חסר חומר", "<p>סיכום מהשיעור:</p>",
+        { lines: true, notes: ["חסר חומר: מה בודקים בסוף הטיפול (סימטריה, כיוון, צבע, ניקוי) ואיך מתעדים תרגול. בינתיים מודפסות שורות לסיכום מהשיעור."] })
+    ] },
+    { id: "client", title: "הנחיות ללקוחה", intro: "מה עונים ללקוחה לפני הטיפול ואחריו.", sections: [
+      S("faq", "שאלות נפוצות", "עמ׳ 18", "<h4>האם עלי להסיר עדשות מגע לפני הרמת הריסים?</h4><p>כן, חייב להוריד אותן לפני הטיפול כדי להימנע מאלרגיות ועיניים אדומות בסוף הטיפול.</p><h4>האם אפשר להיכנס לים או לבריכה?</h4><p>כן, אפשרי רק אחרי 24 שעות מהטיפול.</p><h4>האם ניתן לשים מסקרה על ההרמת ריסים?</h4><p>אפשר אחרי 3 ימים מיום הטיפול, ומומלץ להשתמש במסקרה לא עמידה למים.</p><h4>כמה זמן אורך הטיפול?</h4><p>כשעה עד שעה ורבע.</p><h4>האם התהליך כואב?</h4><p>הטיפול אינו כואב כלל. ייתכן ותיהיה תחושת אי נוחות קלה במהלכו, אך היא זמנית בלבד.</p><h4>האם אפשר לחדש הרמה אחרי שבועיים?</h4><p>לא, אסור בהחלט, צריך לחכות לפחות חודש כדי לא לשרוף את הריסים.</p>"),
+      S("after", "אחרי הטיפול – להעביר ללקוחה", "סיכום מעמ׳ 2, 13, 18", "<ul><li>לא נכנסים לים, לבריכה ולמקלחת 24 שעות.</li><li>מסקרה – רק אחרי 3 ימים, ועדיף מסקרה לא עמידה למים.</li><li>הרמת גבות: לא להרטיב את אזור הטיפול 24 שעות ולהימנע מחשיפה לשמש.</li><li>הרמה חוזרת – לא לפני שעבר חודש.</li></ul>",
+        { notes: ["דף ההנחיות הזה מסכם משפטים שכתבת במקומות שונים בחוברת – לאשר את הניסוח."] })
+    ] },
+    { id: "business", title: "מהקורס ללקוחה הראשונה", intro: "פרופיל אינסטגרם, צילום ועריכת רילס, מענה לפניות ופרסום ממומן.", sections: [
+      S("insta", "פרופיל אינסטגרם", "עמ׳ 19", "<ul><li><b>שם משתמש עליון:</b> שם מלא ומקצוע, ללא מספרים.</li><li><b>שם משתמש תחתון:</b> מדובר על מנוע חיפוש, לכן נרצה להשתמש בעברית בלבד על מנת להדגיש את עצמך ללקוחה – שם מלא ותיאור העיסוק בצורה קולעת.</li><li><b>תמונת פרופיל:</b> צריכה להדגיש אותנו בצורה ברורה עם חיוך, תמונה מקצועית ובעלת רקע בהיר.</li><li><b>ביו:</b> להציג סוגי טיפולים ומשפט מכירה.</li><li><b>לינק:</b> ליצירת קשר עם העסק, על מנת להדגיש בצורה ברורה וקלה ללקוחה שלכם דרך לפנייה שתוביל לרכישה – וואטסאפ / אתר העסק.</li><li><b>הייליטס:</b> להדגיש בצורה ברורה יותר את הטיפולים שאנחנו מבצעים – לפני ואחרי / המלצות / שאלות נפוצות / מבצעים.</li></ul>",
+        { figs: [{ img: "phone", cap: "דוגמה לפרופיל" }], notes: ["בתמונה כתוב \"משפט מכירה GPL\" – מה זה GPL? השמטתי בינתיים."] }),
+      S("reels", "צילום ועריכת רילס", "חדש – חסר חומר", "<p>כללי הצילום – בפרק \"תרגול ובדיקת התוצאה\".</p>",
+        { lines: true, notes: ["חסר חומר: איך מצלמים ועורכים רילס (אפליקציה, אורך, מוזיקה, כתוביות, מה מצלמים). מודפסות שורות לסיכום מהשיעור."] }),
+      S("leads", "מענה לפניות", "חדש – חסר חומר", "<p>סיכום מהשיעור:</p>",
+        { lines: true, notes: ["חסר חומר: איך עונים לפנייה בוואטסאפ/אינסטגרם, מחירון, קביעת תור ומקדמה."] }),
+      S("ads", "פרסום ממומן", "חדש – חסר חומר", "<p>סיכום מהשיעור:</p>",
+        { lines: true, notes: ["חסר חומר: פרסום ממומן (תקציב, קהל, מה מקדמים)."] }),
+      S("shop", "קניית ציוד", "עמ׳ 21", "<p>כל הציוד להרמת ריסים וגבות ניתן להזמין באתר עדן ביוטי שופ:</p><p><b>www.edenbeautyshop.co.il</b></p><p>קוד קופון לכל התלמידות שלי – 10% הנחה על כל האתר.</p>",
+        { figs: [{ img: "shop", cap: "" }], notes: ["חסר קוד הקופון עצמו."] })
+    ] }
+  ]
+};
+
+/* ---------- state ---------- */
+let data = JSON.parse(JSON.stringify(DEFAULT));
+let editing = false, dirty = false, docRef = null;
+const app = document.getElementById('app');
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2800); };
+const status = (m) => { $('#status').textContent = m; };
+function clean(html) {
+  const tpl = document.createElement('template');
+  tpl.innerHTML = html;
+  const ok = new Set(['P', 'B', 'STRONG', 'UL', 'OL', 'LI', 'BR', 'H4', 'EM', 'I']);
+  const walk = (n) => { [...n.childNodes].forEach((c) => { if (c.nodeType === 1) { walk(c); if (!ok.has(c.tagName)) { c.replaceWith(...c.childNodes); return; } [...c.attributes].forEach((a) => c.removeAttribute(a.name)); } else if (c.nodeType !== 3) c.remove(); }); };
+  walk(tpl.content);
+  return tpl.innerHTML;
+}
+const safeUrl = (u) => /^https:\/\/[^\s"'<>]+$/i.test(u || '') ? u : '';
+const ce = () => editing ? 'contenteditable="true" spellcheck="true"' : '';
+const fig = (f) => IMG[f.img] ? `<figure class="${f.wide ? 'wide' : ''}"><img src="${IMG[f.img]}" alt="${esc(f.cap || '')}" loading="lazy">${f.cap ? `<figcaption>${esc(f.cap)}</figcaption>` : ''}</figure>` : '';
+
+function section(c, i, s, j) {
+  const k = `ch.${i}.sec.${j}`, v = safeUrl(s.video);
+  return `<article class="sec" id="s-${esc(c.id)}-${esc(s.id)}">
+    <span class="dot" aria-hidden="true">${j + 1}</span>
+    <h3 ${ce()} data-k="${k}.title">${esc(s.title)}</h3>
+    <div class="src onlyedit">מקור: ${esc(s.src)}</div>
+    <div class="lbl">ההסבר</div>
+    <div class="body" ${ce()} data-k="${k}.body" data-html="1">${clean(s.body)}</div>
+    ${s.rows.length ? `<div class="rows">${s.rows.map((r, n) => `<div class="row">${IMG[r.img] ? `<img src="${IMG[r.img]}" alt="${esc(r.name)}" loading="lazy">` : '<span></span>'}<div><b ${ce()} data-k="${k}.rows.${n}.name">${esc(r.name)}</b><span ${ce()} data-k="${k}.rows.${n}.text">${esc(r.text)}</span></div></div>`).join('')}</div>` : ''}
+    ${s.callout || editing ? `<div class="callout" ${ce()} data-k="${k}.callout" data-ph="מסגרת \"חשוב לזכור\" (לא חובה)">${esc(s.callout)}</div>` : ''}
+    ${s.figs.length ? `<div class="figs">${s.figs.map(fig).join('')}</div>` : ''}
+    ${s.checklist.length || editing ? `<div class="lbl">צ׳קליסט</div><ul class="check">${s.checklist.map((t, n) => `<li><input type="checkbox" aria-label="סימון"><span ${ce()} data-k="${k}.checklist.${n}">${esc(t)}</span>${editing ? `<button class="mini" type="button" data-act="chk-del" data-i="${i}" data-j="${j}" data-n="${n}" aria-label="מחיקת שורה">✕</button>` : ''}</li>`).join('')}
+      ${editing ? `<li><button class="btn" type="button" data-act="chk-add" data-i="${i}" data-j="${j}">+ שורה בצ׳קליסט</button></li>` : ''}</ul>` : ''}
+    ${s.task || editing ? `<div class="lbl">משימה</div><div class="task" ${ce()} data-k="${k}.task" data-ph="אפשר לכתוב כאן משימה לתלמידה…">${esc(s.task)}</div>` : ''}
+    ${s.lines ? `<div class="lines" aria-hidden="true"></div>` : ''}
+    ${v ? `<div class="lbl">סרטון</div><a class="video" href="${esc(v)}" target="_blank" rel="noopener"><span class="play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="#fff"/></svg></span><span><b>צפייה בסרטון</b><small>${esc(v)}</small></span></a>`
+      : (editing ? `<div class="lbl">סרטון</div><div class="video" style="opacity:.75"><span class="play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="#fff"/></svg></span><span><b>מקום לסרטון</b><small>הדביקי קישור (יוטיוב, אינסטגרם, דרייב…)</small></span></div>` : '')}
+    <div class="vedit"><input type="url" inputmode="url" placeholder="https://..." value="${esc(s.video)}" data-k="${k}.video" aria-label="קישור לסרטון"></div>
+    ${s.notes.map((n, x) => `<div class="note"><b>הערה לבדיקה</b>${esc(n)}<br><button class="btn" type="button" data-act="note-done" data-i="${i}" data-j="${j}" data-n="${x}">טופל – להסיר</button></div>`).join('')}
+    <div class="tools"><button class="btn" type="button" data-act="sec-up" data-i="${i}" data-j="${j}">▲ למעלה</button><button class="btn" type="button" data-act="sec-down" data-i="${i}" data-j="${j}">▼ למטה</button><button class="btn" type="button" data-act="sec-del" data-i="${i}" data-j="${j}">מחיקת הנושא</button></div>
+  </article>`;
+}
+
+function render() {
+  const d = data;
+  const toc = d.chapters.map((c, i) => `<li><div class="ch"><span class="num">${i + 1}</span><a href="#ch-${esc(c.id)}">${esc(c.title)}</a>
+      <span class="mv"><button class="mini" type="button" data-act="ch-up" data-i="${i}" aria-label="הזזת הפרק למעלה">▲</button><button class="mini" type="button" data-act="ch-down" data-i="${i}" aria-label="הזזת הפרק למטה">▼</button></span></div>
+      <ul>${c.sections.map((s) => `<li><a href="#s-${esc(c.id)}-${esc(s.id)}">${esc(s.title)}</a></li>`).join('')}</ul></li>`).join('');
+  const chapters = d.chapters.map((c, i) => `<section class="chap" id="ch-${esc(c.id)}">
+      <div class="chead"><div class="n">פרק ${i + 1}</div><h2 ${ce()} data-k="ch.${i}.title">${esc(c.title)}</h2><p ${ce()} data-k="ch.${i}.intro">${esc(c.intro)}</p></div>
+      ${c.sections.map((s, j) => section(c, i, s, j)).join('')}
+      ${editing ? `<div class="sec" style="border-radius:0 0 24px 24px"><button class="btn solid" type="button" data-act="sec-add" data-i="${i}">+ נושא חדש בפרק</button></div>` : ''}</section>`).join('');
+  const allNotes = [];
+  if (d.welcome.note) allNotes.push(['פתיחה', d.welcome.note]);
+  d.chapters.forEach((c) => c.sections.forEach((s) => s.notes.forEach((n) => allNotes.push([c.title + ' · ' + s.title, n]))));
+  app.innerHTML = `
+    <section class="cover" aria-label="כריכה"><div class="t"><div class="k">BEAUTYRISS cosmetics</div><h1>קורס הרמת ריסים וגבות</h1><p class="sub">חוברת לימוד · בהדרכת עדן ציון</p></div><img src="${IMG.cover}" alt="עדן ציון מחזיקה מוצרי הרמת ריסים"></section>
+    <section class="card welcome" id="welcome"><blockquote ${ce()} data-k="welcome.quote">${esc(d.welcome.quote)}</blockquote><div ${ce()} data-k="welcome.text" data-html="1">${clean(d.welcome.text)}</div>
+      <ul class="how"><li><b>ההסבר</b>מה עדן מלמדת בכל שלב</li><li><b>צ׳קליסט ומשימה</b>מה בודקים לפני שממשיכים</li><li><b>סרטון</b>לחזור לשלב גם אחרי השיעור</li></ul>
+      ${d.welcome.note ? `<div class="note"><b>הערה לבדיקה</b>${esc(d.welcome.note)}</div>` : ''}</section>
+    <section class="card notes-panel" aria-label="הערות לבדיקה"><h2 style="font-size:24px">הערות לבדיקה (${allNotes.length})</h2><p style="color:var(--soft);margin:6px 0 12px">מופיעות רק במצב עריכה – לא אצל התלמידות ולא בהדפסה.</p><ul>${allNotes.map(([w, n]) => `<li><b>${esc(w)}:</b> ${esc(n)}</li>`).join('')}</ul></section>
+    <nav class="card toc" id="contents" aria-label="תוכן העניינים"><h2>תוכן העניינים</h2><ol>${toc}</ol></nav>
+    ${chapters}
+    <section class="card closing"><img src="${IMG.closing}" alt="עדן ציון" loading="lazy"><div><h2 style="font-size:28px;color:var(--rose)">בהצלחה!</h2><p>${esc(d.welcome.quote)}</p><p style="color:var(--soft);font-size:15px">ציוד להרמת ריסים וגבות: www.edenbeautyshop.co.il</p></div></section>`;
+}
+
+/* ---------- editing ---------- */
+function setPath(k, val) {
+  const parts = k.split('.');
+  let o = data;
+  for (let n = 0; n < parts.length - 1; n++) o = o[parts[n] === 'ch' ? 'chapters' : parts[n] === 'sec' ? 'sections' : parts[n]];
+  o[parts[parts.length - 1]] = val;
+}
+const changed = () => { dirty = true; status('יש שינויים שלא נשמרו'); try { localStorage.setItem('eden-booklet-draft', JSON.stringify(data)); } catch (_) {} };
+app.addEventListener('input', (e) => {
+  const el = e.target.closest('[data-k]');
+  if (!el || !editing) return;
+  setPath(el.dataset.k, el.tagName === 'INPUT' ? el.value.trim() : el.dataset.html ? clean(el.innerHTML) : el.textContent.trim());
+  changed();
+});
+app.addEventListener('change', (e) => { if (e.target.matches('.vedit input')) render(); });
+app.addEventListener('paste', (e) => {
+  if (!e.target.closest('[contenteditable=true]')) return;
+  e.preventDefault();
+  document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text/plain'));
+});
+app.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  const i = +b.dataset.i, j = +b.dataset.j, n = +b.dataset.n, ch = data.chapters;
+  const mv = (arr, a, to) => { if (to < 0 || to >= arr.length) return; const [x] = arr.splice(a, 1); arr.splice(to, 0, x); };
+  switch (b.dataset.act) {
+    case 'ch-up': mv(ch, i, i - 1); break;
+    case 'ch-down': mv(ch, i, i + 1); break;
+    case 'sec-up': mv(ch[i].sections, j, j - 1); break;
+    case 'sec-down': mv(ch[i].sections, j, j + 1); break;
+    case 'sec-del': if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'ללחוץ שוב למחיקה'; return; } ch[i].sections.splice(j, 1); break;
+    case 'sec-add': ch[i].sections.push(S('n' + Date.now().toString(36), 'נושא חדש', 'נוסף בעריכה', '<p>כתבי כאן את ההסבר…</p>')); break;
+    case 'chk-add': ch[i].sections[j].checklist.push('שורה חדשה'); break;
+    case 'chk-del': ch[i].sections[j].checklist.splice(n, 1); break;
+    case 'note-done': ch[i].sections[j].notes.splice(n, 1); break;
+    default: return;
+  }
+  changed(); render();
+});
+
+/* ---------- toolbar ---------- */
+const bar = document.querySelector('.bar'), modeBtn = $('#modeBtn');
+const mk = (t, cls) => { const b = document.createElement('button'); b.className = cls; b.type = 'button'; b.textContent = t; b.hidden = true; bar.insertBefore(b, modeBtn); return b; };
+const copyBtn = mk('העתקת גיבוי', 'btn'), saveBtn = mk('שמירה', 'btn solid');
+function setMode(on) {
+  editing = on;
+  document.body.classList.toggle('editing', on);
+  document.body.classList.toggle('reading', !on);
+  modeBtn.textContent = on ? 'תצוגת קריאה' : 'עריכת החוברת';
+  modeBtn.setAttribute('aria-pressed', String(on));
+  saveBtn.hidden = copyBtn.hidden = !on;
+  render();
+}
+modeBtn.addEventListener('click', () => setMode(!editing));
+$('#printBtn').addEventListener('click', () => {
+  if (editing) setMode(false);
+  try { window.print(); } catch (_) {}
+  toast('אם חלון ההדפסה לא נפתח – הורידי את קובץ ה־PDF המוכן להדפסה');
+});
+copyBtn.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(JSON.stringify(data)); toast('הגיבוי הועתק'); } catch (_) { toast('ההעתקה לא אושרה בדפדפן הזה'); }
+});
+saveBtn.addEventListener('click', async () => {
+  try { localStorage.setItem('eden-booklet-draft', JSON.stringify(data)); } catch (_) {}
+  if (!docRef) { dirty = false; status('נשמר בדפדפן הזה'); toast('נשמר בדפדפן הזה בלבד'); return; }
+  saveBtn.disabled = true; status('שומרת…');
+  try { await docRef.set({ json: JSON.stringify(data), savedAt: new Date().toISOString() }); dirty = false; status('נשמר'); toast('החוברת נשמרה ✓'); }
+  catch (err) { status('השמירה לא הצליחה'); toast('השמירה לא הצליחה – השינויים נשמרו בדפדפן הזה'); console.warn(err); }
+  saveBtn.disabled = false;
+});
+window.addEventListener('beforeunload', (e) => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- load ---------- */
+render();
+(async () => {
+  try { const draft = JSON.parse(localStorage.getItem('eden-booklet-draft') || 'null'); if (draft && draft.version === DEFAULT.version) { data = draft; render(); status('טיוטה מהדפדפן הזה'); } } catch (_) {}
+  try {
+    const db = await (window.claude && window.claude.use ? window.claude.use('db') : null);
+    if (!db) return;
+    docRef = db.doc('booklet/main');
+    const snap = await docRef.get();
+    const val = snap && (typeof snap.data === 'function' ? snap.data() : snap);
+    if (val && val.json) { const saved = JSON.parse(val.json); if (!dirty && saved && saved.version === DEFAULT.version) { data = saved; render(); status('הגרסה השמורה'); } }
+  } catch (err) { console.warn('booklet load', err); }
+})();
+}
+</script>
+</body>
+</html>
